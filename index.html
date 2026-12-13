@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide de l'alliance</title>
+<meta name="claude:search" content="Guide en ligne d'une alliance du jeu mobile West Game, en français et en anglais. On y navigue par un menu entre plusieurs pages : lancer une carte (camps de Daly), cristaux, canon Longhorn, rallyes, Pit Fiercepaw, SvS et règles, avec des captures d'écran du jeu. Style western avec un paysage de désert au soleil couchant. Sorte de wiki ou de manuel du joueur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: frontier handbook, friendly and direct, for players on a phone
+   IDEA: the saloon notice board - one page per topic, pinned under a sunset sign
+   PICTURE: desert scene on the home page; real game screenshots beside each step
+   COLOUR and TYPE: sunset orange, desert night brown, white panels; Rye + Source Sans 3
+   LAYOUT: sticky menu of topics, one topic per view, steps as numbered cards */
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ef,#17110d);--ink:light-dark(#1f1611,#f3e9dc);--soft:light-dark(#6b5647,#b9a593);--panel:light-dark(#ffffff,#231a14);--line:light-dark(#ead9c4,#3a2c22);--sun:#e0662b;--night:#2a1a12}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Rye,Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.shots figure.wide{width:100%!important;max-width:420px!important}
+.sig{max-width:760px;margin:40px auto 0;padding:18px 20px 28px;border-top:1px solid rgba(0,0,0,.12);font-size:14px;line-height:1.55;color:var(--soft);text-align:center}
+.sig b{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--night);color:#f7e6cf;padding:12px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.brand{font-family:Rye,Georgia,serif;font-size:20px}
+.lang select{font:inherit;font-weight:700;font-size:15px;color:#fff;background:var(--sun);border:0;border-radius:999px;padding:8px 30px 8px 14px;min-height:40px;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#fff 50%),linear-gradient(135deg,#fff 50%,transparent 50%);background-position:calc(100% - 16px) 17px,calc(100% - 11px) 17px;background-size:5px 5px;background-repeat:no-repeat}
+.lang select:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.lang option{color:#222;background:#fff}
+nav{position:sticky;top:0;z-index:5;background:var(--sun);display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px)}
+nav a{flex:none;text-decoration:none;color:#fff;font-weight:700;padding:10px 14px;border-radius:8px;white-space:nowrap}
+nav a[aria-current=page]{background:var(--night)}
+nav a:focus-visible{outline:2px solid #fff}
+</style>
+<header class="top">
+  <span class="brand" translate="no">West Game</span>
+  <div class="lang"><select aria-label="Language / Langue" translate="no"></select></div>
+</header>
+<nav id="menu"></nav>
+
+<style>
+main{max-width:900px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 64px}
+.hero{display:grid;gap:24px}
+.hero svg{width:100%;height:auto;border-radius:14px;display:block}
+.lead{font-size:19px;color:var(--soft);max-width:60ch}
+h1{font-size:clamp(32px,6vw,48px)}
+h2{font-size:24px;margin-top:1.6em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:20px}
+.card{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card b{display:block;font-size:18px;margin-bottom:2px}
+.card span{color:var(--soft);font-size:15px}
+.card:focus-visible{outline:3px solid var(--sun)}
+ol.steps{list-style:none;padding:0;margin:16px 0;counter-reset:s;display:grid;gap:10px}
+ol.steps>li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 60px;position:relative}
+ol.steps>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;display:grid;place-items:center}
+ol.steps>li b:first-child{display:block;font-size:18px;margin-bottom:2px}
+.todo{border:2px dashed var(--line);border-radius:12px;padding:16px;color:var(--soft)}
+.tip{background:light-dark(#fff1e6,#2e1d12);border-left:4px solid var(--sun);border-radius:8px;padding:12px 16px;margin:14px 0}
+.go{display:inline-block;margin-top:8px;background:var(--sun);color:#fff;text-decoration:none;font-weight:700;padding:8px 14px;border-radius:8px}
+.go:focus-visible{outline:3px solid var(--ink)}
+.shots{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:12px 0}
+.shots figure{margin:0;width:calc(50% - 5px);max-width:240px}
+.shots figure:only-child{width:min(72%,280px);max-width:none}
+.shots img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block;cursor:zoom-in;background:var(--line)}
+.shots figcaption{font-size:14px;color:var(--soft);margin-top:4px}
+.sched{display:grid;gap:10px;margin:16px 0}
+.sched div{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.sched strong{font-size:26px;white-space:nowrap}
+.sched span{color:var(--soft)}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:16px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:14px;color:var(--soft);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;margin:12px 0}
+.tri div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:600}
+.tri span{color:var(--sun)}
+td:first-child{white-space:nowrap}
+@media(max-width:680px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding:8px 12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:128px;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:116px;margin-inline-start:-128px;color:var(--soft);font-size:13px;line-height:1.35;padding-top:2px}
+.stack td:first-child{padding-inline-start:0;font-weight:700;font-size:16px;padding-bottom:4px}.stack td:first-child::before{display:none}
+nav{position:static;flex-wrap:wrap;overflow:visible;gap:4px;padding:8px 12px}nav a{padding:7px 10px;font-size:14px}
+ol.steps>li{padding:14px}ol.steps>li::before{position:static;float:left;width:28px;height:28px;margin:0 10px 2px 0}ol.steps>li b:first-child{font-size:17px;line-height:28px;margin-bottom:6px}
+ol.steps>li .shots{clear:both}}
+.viz{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.viz h3{font-size:16px;margin:0 0 8px;font-weight:700}
+.viz .sub{font-size:14px;color:var(--soft);margin:0 0 10px}
+.pieces{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr));gap:8px}
+.piece{border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center;background:var(--bg)}
+.piece b{font-size:14px;display:block}
+.gems{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.slot{display:grid;justify-items:center;gap:2px;font-size:12px;color:var(--soft)}
+.gem{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;position:relative}
+.gem i{display:block;width:20px;height:20px}
+.gem i.bag{background:#e2403a;clip-path:polygon(50% 100%,0 0,100% 0)}
+.gem i.ran{background:#53d65f;clip-path:polygon(5% 5%,75% 25%,95% 95%,25% 75%)}
+.gem i.tir{background:#4fe0ee;clip-path:polygon(35% 0,100% 30%,65% 100%,0 70%)}
+.gem i.pv{background:#f2c629;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}.gem i.def{background:#f2c629;clip-path:polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%)}
+.gem em{position:absolute;inset:auto 0 -1px 0;font-style:normal;font-size:9px;font-weight:700;color:#fff;text-shadow:0 1px 2px #000}
+.gem.l1{background:#5f646c}.gem.l2{background:#7f97b3}.gem.l3{background:#3a8f46}.gem.l4{background:#2f74b8}.gem.l5{background:#7b4fb3}.gem.l6{background:#d9801b}
+.gem.empty{background:transparent;border:2px dashed var(--line)}
+.gem.new{outline:3px solid var(--sun);outline-offset:1px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:end}
+.res{font-weight:700;font-size:18px;margin-left:8px;white-space:nowrap}
+.res.bad{color:#c0392b}.res.good{color:#2e8b3e}
+.arrow{font-weight:700;color:var(--sun);margin:10px 0;font-size:15px}
+.extra{opacity:.55}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--soft);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.legend .gem{width:20px;height:20px;border-radius:5px}.legend .gem i{width:12px;height:12px}
+.k{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#ff6a00;color:#fff;font-weight:700;font-size:14px;line-height:1;vertical-align:-4px;margin:0 2px}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;z-index:20;padding:16px}
+.zoom.on{display:grid}
+.zoom img{max-width:100%;max-height:100%;border-radius:10px}
+</style>
+<main id="view" aria-live="polite"></main>
+<footer class="sig" id="sig"></footer>
+<div class="zoom" id="zoom" role="dialog" aria-label="Image"><img alt=""></div>
+
+<template data-p="troupes" data-l="fr">
+<h1>Troupes et formations</h1>
+<p class="lead">La base de tout le reste : vos 3 types de troupes, lequel bat lequel, et une formation prête pour chaque type.</p>
+
+<h2>Les 3 types de troupes</h2>
+<table><thead><tr><th>Type</th><th>Icône</th></tr></thead><tbody><tr><td><b>Bagarreur</b></td><td>Hache</td></tr><tr><td><b>Ranger</b></td><td>Cheval</td></tr><tr><td><b>Tireur</b></td><td>Fusil</td></tr></tbody></table>
+
+<h2>Le triangle des troupes</h2>
+<div class="tri"><div>Tireur <span>bat</span> Bagarreur</div><div>Bagarreur <span>bat</span> Ranger</div><div>Ranger <span>bat</span> Tireur</div></div>
+<p>Contre un type qui vous bat, vos troupes font moins de dégâts et en subissent plus. La règle à retenir : envoyez le type qui bat celui de l'ennemi.</p>
+<div class="shots"><figure><img src="img/triangle.webp" width="480" height="957" decoding="async" alt="" loading="lazy"><figcaption>Ce triangle s'affiche aussi depuis le rapport d'exploration d'un camp</figcaption></figure></div>
+
+<h2>Améliorer ses troupes</h2>
+<p>Améliorez toujours vos troupes des niveaux inférieurs vers le dernier niveau disponible.</p>
+<ol class="steps"><li><b>Minimum : tier X (T10)</b>C'est le niveau à atteindre en priorité pour que vos troupes soient intéressantes.</li><li><b>Ensuite : T11, voire T12</b>Selon l'avancée de vos recherches et vos ressources, passez en tier XI (T11), voire en tier XII (T12) s'il est débloqué.</li></ol>
+<div class="tip"><b>Attention au coût en ressources.</b> Si vous en avez peu, concentrez-vous d'abord sur le T10.</div>
+
+<h2>Préparer ses formations (une seule fois)</h2>
+<p>Une formation, c'est un ensemble héros + troupes que vous enregistrez pour le réutiliser en un geste. Elle se crée sur la <b>page de sélection</b>, qui s'ouvre avant chaque marche.</p>
+<div class="shots"><figure><img src="img/r1.webp" width="480" height="953" decoding="async" alt="" loading="lazy"></figure></div>
+<div class="tip"><b>Rien n'est prêt à l'avance.</b> Le jeu ne fournit aucune formation toute faite : chaque joueur crée les siennes. Les captures de ce guide montrent des réglages créés à la main, à titre d'exemple : reproduisez-les dans votre jeu.</div>
+<ol class="steps"><li><b>Une formation par type</b>Les onglets <span class="k">1</span> chargent chacun une formation. Créez-en une pour les Tireurs, une pour les Bagarreurs et une pour les Rangers. Leur nom est libre, par exemple « Tir », « Hac » et « Che ».</li><li><b>3 héros du même type</b>Mettez 3 héros du type de la formation <span class="k">4</span>. Le premier, avec le drapeau, mène la marche. Exception : les héros multi-troupes (trois losanges sur leur carte, un par type) vont avec tous les types de troupes.</li><li><b>Uniquement des troupes de ce type</b>Réglez les curseurs <span class="k">6</span>. Sur l'exemple, le tier XI est rempli en premier, puis le tier X complète jusqu'au maximum <span class="k">3</span>.</li><li><b>Sauvegarder</b>Touchez la disquette <span class="k">2</span>. La prochaine fois, un seul geste sur l'onglet <span class="k">1</span> suffit.</li></ol>
+<div class="tip">Une formation enregistre seulement les héros et les troupes, <b>pas le canon ni les cristaux</b>. Ceux-là se règlent avec « Ajuster » <span class="k">5</span>.</div>
+<p><a class="go" href="#rallye">Ralliements et Pit</a> <a class="go" href="#cristaux">Page Cristaux</a></p>
+</template>
+<template data-p="troupes" data-l="en">
+<h1>Troops and formations</h1>
+<p class="lead">The basis for everything else: your 3 troop types, which one beats which, and a ready formation for each type.</p>
+
+<h2>The 3 troop types</h2>
+<table><thead><tr><th>Type</th><th>Icon</th></tr></thead><tbody><tr><td><b>Brawler</b></td><td>Axe</td></tr><tr><td><b>Ranger</b></td><td>Horse</td></tr><tr><td><b>Shooter</b></td><td>Rifle</td></tr></tbody></table>
+
+<h2>The troop triangle</h2>
+<div class="tri"><div>Shooter <span>beats</span> Brawler</div><div>Brawler <span>beats</span> Ranger</div><div>Ranger <span>beats</span> Shooter</div></div>
+<p>Against a type that beats yours, your troops deal less damage and take more. The rule to remember: send the type that beats the enemy's.</p>
+<div class="shots"><figure><img src="img/triangle.webp" width="480" height="957" decoding="async" alt="" loading="lazy"><figcaption>This triangle also shows from a camp's exploration report</figcaption></figure></div>
+
+<h2>Upgrade your troops</h2>
+<p>Always upgrade your lower-level troops toward the highest level available.</p>
+<ol class="steps"><li><b>Minimum: tier X (T10)</b>This is the level to reach first for your troops to be worth it.</li><li><b>Then: T11, or even T12</b>Depending on your research progress and resources, move up to tier XI (T11), or even tier XII (T12) if it is unlocked.</li></ol>
+<div class="tip"><b>Watch the resource cost.</b> If you have few resources, focus on T10 first.</div>
+
+<h2>Prepare your formations (once)</h2>
+<p>A formation is a set of heroes + troops you save to reuse in one tap. You create it on the <b>selection page</b>, which opens before every march.</p>
+<div class="shots"><figure><img src="img/r1.webp" width="480" height="953" decoding="async" alt="" loading="lazy"></figure></div>
+<div class="tip"><b>Nothing is ready-made.</b> The game gives you no formation out of the box: every player creates their own. The screenshots in this guide show setups made by hand, as an example: copy them in your own game.</div>
+<ol class="steps"><li><b>One formation per type</b>Each tab <span class="k">1</span> loads a formation. Make one for Shooters, one for Brawlers and one for Rangers. Name them as you like, for example "Sho", "Axe" and "Hor".</li><li><b>3 heroes of the same type</b>Put 3 heroes of the formation's type <span class="k">4</span>. The first one, with the flag, leads the march. Exception: multi-troop heroes (three diamonds on their card, one per type) work with every troop type.</li><li><b>Only troops of that type</b>Set the sliders <span class="k">6</span>. In the example, tier XI is filled first, then tier X tops up to the maximum <span class="k">3</span>.</li><li><b>Save</b>Tap the disk <span class="k">2</span>. Next time, one tap on the tab <span class="k">1</span> is enough.</li></ol>
+<div class="tip">A formation only saves heroes and troops, <b>not the cannon or crystals</b>. Set those with Adjust <span class="k">5</span>.</div>
+<p><a class="go" href="#rallye">Rallies and Pit</a> <a class="go" href="#cristaux">Crystals page</a></p>
+</template>
+<template data-p="carte" data-l="fr">
+<h1>Lancer une carte</h1>
+<p class="lead">Les camps de Daly donnent des cartes au trésor. Voici comment les trouver, les explorer et les rallier sans aide.</p>
+
+<h2>Les niveaux</h2>
+<p>Il y a 6 niveaux de camp et 15 niveaux de carte. Plusieurs camps d'un même niveau peuvent donner des cartes différentes : on reconnaît le niveau de la carte à la <b>force recommandée</b>.</p>
+<div class="tip">La force recommandée est une force <b>totale</b> : celle de tous les joueurs qui participent au ralliement, additionnées, pas la force d'un seul joueur.</div>
+<table class="stack">
+<thead><tr><th>Camp</th><th>Récompense</th><th>Carte</th><th>Force recommandée</th></tr></thead>
+<tbody>
+<tr><td>Niv. 1</td><td><i class="dot" style="background:#3fa34d"></i>1 verte</td><td>1</td><td class="n">2 440 000</td></tr>
+<tr><td>Niv. 2</td><td><i class="dot" style="background:#3b82c4"></i>2 bleues</td><td>2 / 3</td><td class="n">11,7 M / 16,8 M</td></tr>
+<tr><td>Niv. 3</td><td><i class="dot" style="background:#8e5cc4"></i>3 violettes</td><td>4 / 5 / 6</td><td class="n">37,7 M / 45,3 M / 58,5 M</td></tr>
+<tr><td>Niv. 4</td><td><i class="dot" style="background:#8e5cc4"></i>3 violettes (un cran au-dessus)</td><td>7 / 8 / 9</td><td class="n">115,2 M / 138,2 M / 180,5 M</td></tr>
+<tr><td>Niv. 5</td><td><i class="dot" style="background:#d9a521"></i>3 dorées</td><td>10 / 11 / 12</td><td class="n">498 M / 590 M / 706 M</td></tr>
+<tr><td>Niv. 6</td><td><i class="dot" style="background:#d9a521"></i>3 dorées</td><td>13 / 14 / 15</td><td class="n">1,69 Md / 2,11 Md / 2,46 Md</td></tr>
+</tbody></table>
+
+<h2>Étape par étape</h2>
+<ol class="steps"><li><b>Trouver un camp</b>Sur la carte du monde, touchez la loupe <span class="k">1</span>. Dans la liste en bas, choisissez « Camp de Daly » <span class="k">2</span>, réglez le niveau avec − et + <span class="k">3</span>, puis touchez « Rechercher » <span class="k">4</span>. Si la recherche ne trouve rien, parcourez la carte à la main.<div class="shots"><figure><img src="img/c1.webp" width="480" height="957" decoding="async" alt="" loading="lazy"></figure><figure><img src="img/c2.webp" width="480" height="957" decoding="async" alt="" loading="lazy"></figure></div></li><li><b>Explorer d'abord</b>Ne ralliez jamais un camp sans l'avoir exploré. Touchez « Explorer » <span class="k">5</span>, puis le bouton bleu « Explorer » <span class="k">6</span>. L'exploration a un petit coût et dure quelques secondes.<div class="shots"><figure><img src="img/c3.webp" width="480" height="957" decoding="async" alt="" loading="lazy"></figure><figure><img src="img/c4.webp" width="480" height="957" decoding="async" alt="" loading="lazy"></figure></div></li><li><b>Lire le rapport</b>Ouvrez le courrier <span class="k">7</span>, onglet « Rapport » <span class="k">8</span>, puis « Rapport de l'enquête » <span class="k">9</span>. La ligne <span class="k">10</span> donne le nombre d'ennemis de chaque type : Ranger (cheval), Tireur (fusil), Bagarreur (hache). Le bouton <span class="k">11</span> affiche le triangle des troupes.<div class="shots"><figure><img src="img/c5.webp" width="480" height="957" decoding="async" alt="" loading="lazy"></figure><figure><img src="img/c6.webp" width="480" height="957" decoding="async" alt="" loading="lazy"></figure><figure><img src="img/c7.webp" width="480" height="957" decoding="async" alt="" loading="lazy"><figcaption>Ici : 0 Ranger, 1,2 M de Tireurs, 1,8 M de Bagarreurs</figcaption></figure></div></li><li><b>Choisir ses troupes</b>Repérez le type ennemi le plus nombreux et envoyez <b>uniquement</b> le type qui le bat (voir le triangle des troupes).<div class="tip">Exemple : 1,8 M de Bagarreurs et 1,2 M de Tireurs. Les Bagarreurs sont les plus nombreux, donc on envoie uniquement des Tireurs.</div><div class="tip">Égalité entre deux types : envoyez celui des deux qui bat l'autre. Exemple : 1,5 M de Rangers et 1,5 M de Tireurs, on envoie uniquement des Rangers.</div><a class="go" href="#troupes">Le triangle des troupes</a></li><li><b>Régler les cristaux (si vous êtes le meneur)</b>Passez sur le préréglage « Combat » : sur chaque pièce, 1 cristal PV, 1 DÉF et 1 cristal du type envoyé. Le plus rapide : le bouton « Ajuster » de la page de sélection.<br><a class="go" href="#rallye">Voir Ralliements et Pit</a> <a class="go" href="#cristaux">Page Cristaux</a></li><li><b>Régler le canon (si vous êtes le meneur)</b>Sélectionnez le préréglage du canon correspondant au type envoyé.<br><a class="go" href="#canon">Voir la page Canon</a></li><li><b>Héros</b>Envoyez des héros du même type que vos troupes. Exemple : troupes Tireur (fusil), donc héros Tireur (fusil). Exception : les héros multi-troupes (trois losanges sur leur carte, un par type) vont avec tous les types de troupes. Le plus simple : utilisez la formation enregistrée de ce type.<br><a class="go" href="#troupes">Troupes et formations</a></li><li><b>Rallier</b>Touchez « Rallier » <span class="k">12</span>. Pour le camp de Daly, réglez le ralliement sur 30 min.<div class="shots"><figure><img src="img/c8.webp" width="480" height="957" decoding="async" alt="" loading="lazy"></figure></div></li><li><b>Indiquer les troupes à envoyer</b>Sur la page de sélection, cochez la catégorie de troupes dans « Formation des troupes » <span class="k">13</span> : une seule case pour un type, les trois cases pour un ralliement multi.<div class="tip"><b>Cartes 13, 14 et 15 : minimum T9.</b> Touchez la roue à côté de « Sans limites » <span class="k">14</span>, cochez « ≥ T9 » <span class="k">15</span>, puis « Valider ». Les autres joueurs voient ainsi le tier minimum recommandé.</div><div class="shots"><figure><img src="img/m1.webp" width="480" height="497" decoding="async" alt="" loading="lazy"></figure><figure><img src="img/m2.webp" width="480" height="617" decoding="async" alt="" loading="lazy"></figure></div></li><li><b>Après le camp</b>Repassez vos cristaux sur le préréglage « Normal ».</li></ol>
+
+</template>
+
+<template data-p="carte" data-l="en">
+<h1>Launch a map</h1>
+<p class="lead">Daly's Camps give treasure maps. Here is how to find them, explore them and rally them on your own.</p>
+
+<h2>Levels</h2>
+<p>There are 6 camp levels and 15 map levels. Camps of the same level can give different maps: you tell the map level by the <b>recommended power</b>.</p>
+<div class="tip">The recommended power is a <b>total</b>: the combined power of all the players who join the rally, not the power of one player.</div>
+<table class="stack">
+<thead><tr><th>Camp</th><th>Reward</th><th>Map</th><th>Recommended power</th></tr></thead>
+<tbody>
+<tr><td>Lv. 1</td><td><i class="dot" style="background:#3fa34d"></i>1 green</td><td>1</td><td class="n">2,440,000</td></tr>
+<tr><td>Lv. 2</td><td><i class="dot" style="background:#3b82c4"></i>2 blue</td><td>2 / 3</td><td class="n">11.7M / 16.8M</td></tr>
+<tr><td>Lv. 3</td><td><i class="dot" style="background:#8e5cc4"></i>3 purple</td><td>4 / 5 / 6</td><td class="n">37.7M / 45.3M / 58.5M</td></tr>
+<tr><td>Lv. 4</td><td><i class="dot" style="background:#8e5cc4"></i>3 purple (one notch higher)</td><td>7 / 8 / 9</td><td class="n">115.2M / 138.2M / 180.5M</td></tr>
+<tr><td>Lv. 5</td><td><i class="dot" style="background:#d9a521"></i>3 gold</td><td>10 / 11 / 12</td><td class="n">498M / 590M / 706M</td></tr>
+<tr><td>Lv. 6</td><td><i class="dot" style="background:#d9a521"></i>3 gold</td><td>13 / 14 / 15</td><td class="n">1.69B / 2.11B / 2.46B</td></tr>
+</tbody></table>
+
+<h2>Step by step</h2>
+<ol class="steps"><li><b>Find a camp</b>On the world map, tap the magnifier <span class="k">1</span>. In the list at the bottom, pick Daly's Camp <span class="k">2</span>, set the level with − and + <span class="k">3</span>, then tap Search <span class="k">4</span>. If the search finds nothing, browse the map by hand.<div class="shots"><figure><img src="img/c1.webp" width="480" height="957" decoding="async" alt="" loading="lazy"></figure><figure><img src="img/c2.webp" width="480" height="957" decoding="async" alt="" loading="lazy"></figure></div></li><li><b>Explore first</b>Never rally a camp you haven't explored. Tap Explore <span class="k">5</span>, then the blue Explore button <span class="k">6</span>. It costs a little and takes a few seconds.<div class="shots"><figure><img src="img/c3.webp" width="480" height="957" decoding="async" alt="" loading="lazy"></figure><figure><img src="img/c4.webp" width="480" height="957" decoding="async" alt="" loading="lazy"></figure></div></li><li><b>Read the report</b>Open your mail <span class="k">7</span>, Report tab <span class="k">8</span>, then the investigation report <span class="k">9</span>. Line <span class="k">10</span> shows enemy numbers per type: Ranger (horse), Shooter (rifle), Brawler (axe). Button <span class="k">11</span> shows the troop triangle.<div class="shots"><figure><img src="img/c5.webp" width="480" height="957" decoding="async" alt="" loading="lazy"></figure><figure><img src="img/c6.webp" width="480" height="957" decoding="async" alt="" loading="lazy"></figure><figure><img src="img/c7.webp" width="480" height="957" decoding="async" alt="" loading="lazy"><figcaption>Here: 0 Ranger, 1.2M Shooters, 1.8M Brawlers</figcaption></figure></div></li><li><b>Pick your troops</b>Find the largest enemy troop type and send <b>only</b> the type that beats it (see the troop triangle).<div class="tip">Example: 1.8M Brawlers and 1.2M Shooters. Brawlers are the largest, so send only Shooters.</div><div class="tip">Tie between two types: send the one of the two that beats the other. Example: 1.5M Rangers and 1.5M Shooters, send only Rangers.</div><a class="go" href="#troupes">The troop triangle</a></li><li><b>Set your crystals (if you are the leader)</b>Switch to the "Combat" preset: on each piece, 1 HP crystal, 1 DEF crystal and 1 crystal of the type you send. Quickest: the Adjust button on the selection page.<br><a class="go" href="#rallye">See Rallies and Pit</a> <a class="go" href="#cristaux">Crystals page</a></li><li><b>Set the cannon (if you are the leader)</b>Select the cannon preset that matches the type you send.<br><a class="go" href="#canon">See the Cannon page</a></li><li><b>Heroes</b>Send heroes of the same type as your troops. Example: Shooter troops (rifle), so Shooter heroes (rifle). Exception: multi-troop heroes (three diamonds on their card, one per type) work with every troop type. Easiest: use your saved formation of that type.<br><a class="go" href="#troupes">Troops and formations</a></li><li><b>Rally</b>Tap Rally <span class="k">12</span>. For Daly's Camp, set the rally to 30 min.<div class="shots"><figure><img src="img/c8.webp" width="480" height="957" decoding="async" alt="" loading="lazy"></figure></div></li><li><b>Set the troops to send</b>On the selection page, tick the troop type in "Troop formation" <span class="k">13</span>: one box for a single type, all three boxes for a multi rally.<div class="tip"><b>Maps 13, 14 and 15: minimum T9.</b> Tap the gear next to "No limit" <span class="k">14</span>, tick "≥ T9" <span class="k">15</span>, then Confirm. Other players then see the recommended minimum tier.</div><div class="shots"><figure><img src="img/m1.webp" width="480" height="497" decoding="async" alt="" loading="lazy"></figure><figure><img src="img/m2.webp" width="480" height="617" decoding="async" alt="" loading="lazy"></figure></div></li><li><b>After the camp</b>Switch your crystals back to the "Normal" preset.</li></ol>
+
+</template>
+
+<template data-p="cristaux" data-l="fr">
+<h1>Cristaux</h1>
+<p class="lead">Les cristaux sont des pierres que l'on incruste dans l'équipement de votre personnage. Chaque cristal donne un bonus en % à vos troupes. Bien les choisir peut faire gagner un combat.</p>
+
+<h2>Le vocabulaire</h2>
+<table class="stack">
+<thead><tr><th>Mot</th><th>Ce que ça veut dire</th></tr></thead>
+<tbody>
+<tr><td><b>ATQ</b></td><td>Attaque : les dégâts que vos troupes infligent.</td></tr>
+<tr><td><b>DÉF</b></td><td>Défense : réduit les dégâts que vos troupes reçoivent.</td></tr>
+<tr><td><b>PV</b></td><td>Points de vie : la résistance de vos troupes avant d'être blessées.</td></tr>
+<tr><td><b>Bagarreur, Ranger, Tireur</b></td><td>Les 3 types de troupes du jeu.</td></tr>
+</tbody></table>
+
+<h2>Où sont les cristaux ?</h2>
+<p>Touchez votre avatar en haut à gauche de l'écran <span class="k">1</span> : la page « Infos de base » s'ouvre. Votre personnage porte 6 pièces d'équipement : chapeau, veste, pantalon, bottes, lasso et étui <span class="k">2</span>. Sous chaque pièce, de petites icônes montrent les cristaux posés dessus. Touchez une pièce puis le bouton « Cristal » : vous arrivez sur l'<b>écran Cristal</b>, dont parle la suite de cette page.</p><div class="shots"><figure><img src="img/k1.webp" width="480" height="309" decoding="async" alt="" loading="lazy"></figure><figure><img src="img/k2.webp" width="480" height="627" decoding="async" alt="" loading="lazy"></figure></div>
+<p>Chaque pièce a <b>3 emplacements ouverts</b> (le 4e, avec un cadenas, est verrouillé). Règle importante : <b>deux cristaux du même type ne peuvent pas être sur la même pièce.</b></p>
+
+<h2>Les 5 sortes de cristaux</h2>
+<table class="stack">
+<thead><tr><th>Cristal</th><th>Couleur</th><th>Ce qu'il renforce</th></tr></thead>
+<tbody>
+<tr><td><b>Bagarreur</b></td><td><i class="dot" style="background:#c8302b"></i>Rouge, en triangle</td><td>Les Bagarreurs</td></tr>
+<tr><td><b>Ranger</b></td><td><i class="dot" style="background:#3fa34d"></i>Vert, en losange allongé</td><td>Les Rangers</td></tr>
+<tr><td><b>Tireur</b></td><td><i class="dot" style="background:#2fb3c4"></i>Bleu turquoise, carré</td><td>Les Tireurs</td></tr>
+<tr><td><b>PV</b></td><td><i class="dot" style="background:#e0b521"></i>Jaune, rond</td><td>Les points de vie de toutes vos troupes</td></tr>
+<tr><td><b>DÉF</b></td><td><i class="dot" style="background:#e0b521"></i>Jaune, en pentagone</td><td>La défense de toutes vos troupes</td></tr>
+</tbody></table>
+<div class="shots"><figure><img src="img/collection.webp" width="480" height="674" decoding="async" alt="Aperçu de la collection de cristaux" loading="lazy"><figcaption>Bouton « Aperçu du cristal » <span class="k">3</span> sur l'écran Cristal : les 5 sortes à chaque niveau</figcaption></figure></div>
+<h2>Où trouver des cristaux ?</h2>
+<p>Les cristaux s'obtiennent dans différents <b>coffres</b>, gagnés pendant les <b>événements</b> du jeu. Le coffre et les cristaux qu'il contient changent selon l'événement : participez aux événements pour en récupérer.</p>
+<h2>Niveaux et évolution</h2>
+<p>Chaque cristal a un niveau, de 1 à 6, que l'on reconnaît à la couleur du fond. Le bouton « Combiner » fusionne <b>4 cristaux identiques</b> d'un niveau pour en faire <b>1</b> du niveau au-dessus. Exemple avec un cristal Bagarreur :</p>
+<table class="stack">
+<thead><tr><th>Niveau</th><th>Fond</th><th>Bonus</th><th>Pour le fabriquer</th></tr></thead>
+<tbody>
+<tr><td>Niv. 1</td><td><i class="dot" style="background:#7a7f86"></i>Gris foncé</td><td class="n">+4 %</td><td>Ne se fabrique pas : il s'obtient dans des coffres</td></tr>
+<tr><td>Niv. 2</td><td><i class="dot" style="background:#7f97b3"></i>Gris-bleu</td><td class="n">+10 %</td><td>4 cristaux Niv. 1</td></tr>
+<tr><td>Niv. 3</td><td><i class="dot" style="background:#3fa34d"></i>Vert</td><td class="n">+16 %</td><td>4 cristaux Niv. 2</td></tr>
+<tr><td>Niv. 4</td><td><i class="dot" style="background:#2f7fc4"></i>Bleu</td><td class="n">+24 %</td><td>4 cristaux Niv. 3</td></tr>
+<tr><td>Niv. 5</td><td><i class="dot" style="background:#8e5cc4"></i>Violet</td><td class="n">+36 %</td><td>4 cristaux Niv. 4</td></tr>
+<tr><td>Niv. 6</td><td><i class="dot" style="background:#e08a1e"></i>Orange</td><td class="n">+52 %</td><td>4 cristaux Niv. 5</td></tr>
+</tbody></table><p>Pour fusionner, touchez « Combiner le cristal » <span class="k">4</span> en haut à droite de l'écran Cristal.</p>
+<div class="shots"><figure><img src="img/combiner.webp" width="480" height="733" decoding="async" alt="Combiner le cristal" loading="lazy"><figcaption>Combiner : 4 cristaux Niv. 4 donnent 1 Niv. 5</figcaption></figure></div>
+<div class="tip"><b>Attention en combinant :</b> 4 cristaux deviennent 1, donc vous en avez moins. Il faut <b>6 cristaux de chaque sorte</b> (un par pièce), et idéalement tous du même niveau. Règle simple : <b>ne combinez que les cristaux en trop</b>, au-delà des 6 posés.<br><br><b>Exemple :</b> vous avez 6 cristaux Niv. 1, soit 6 × 4 % = <b>24 %</b>. Si vous en combinez 4, il vous reste 1 Niv. 2 et 2 Niv. 1, soit 10 % + 4 % + 4 % = <b>18 %</b>, et 3 pièces vides. Vous avez <b>perdu</b> du bonus. Attendez d'avoir assez de cristaux pour garder vos 6 pièces équipées.<br><br><b>Le bon calcul :</b> avec 10 cristaux Niv. 1, posez-en 6 (24 %) et combinez les 4 en trop en 1 Niv. 2. Posez-le à la place d'un Niv. 1 : 10 % + 5 × 4 % = <b>30 %</b>. Là, vous gagnez.</div><div class="viz"><h3>Mauvais calcul : combiner alors qu'on n'a que 6 cristaux</h3><p class="sub">6 cristaux Niv. 1 posés</p><div class="row"><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4 %</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4 %</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4 %</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4 %</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4 %</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4 %</span><span class="res ">= 24 %</span></div><p class="arrow">↓ On combine 4 cristaux Niv. 1 → 1 Niv. 2</p><p class="sub">Il reste 1 Niv. 2 et 2 Niv. 1, 3 pièces vides</p><div class="row"><span class="slot"><span class="gem l2 new"><i class="bag"></i></span>+10 %</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4 %</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4 %</span><span class="slot"><span class="gem empty"></span>0</span><span class="slot"><span class="gem empty"></span>0</span><span class="slot"><span class="gem empty"></span>0</span><span class="res bad">= 18 %</span></div></div><div class="viz"><h3>Bon calcul : combiner seulement les cristaux en trop</h3><p class="sub">10 cristaux : 6 posés + 4 en trop</p><div class="row"><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4 %</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4 %</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4 %</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4 %</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4 %</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4 %</span><span class="extra row"><span class="slot"><span class="gem l1"><i class="bag"></i></span>en trop</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>en trop</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>en trop</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>en trop</span></span><span class="res ">= 24 %</span></div><p class="arrow">↓ On combine 4 cristaux Niv. 1 → 1 Niv. 2</p><p class="sub">Le Niv. 2 remplace un Niv. 1, les 6 pièces restent équipées</p><div class="row"><span class="slot"><span class="gem l2 new"><i class="bag"></i></span>+10 %</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4 %</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4 %</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4 %</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4 %</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4 %</span><span class="res good">= 30 %</span></div></div>
+<h2>Vérifier son total</h2>
+<p>Dans l'écran Cristal, touchez le bouton liste <span class="k">5</span> : la fenêtre « Boost de cristal » affiche le total de vos 6 pièces. Les bonus s'additionnent. Exemple : 1 cristal Niv. 5 (36 %) et 5 cristaux Niv. 4 (5 × 24 %) = <b>156 %</b>.</p><div class="viz"><p class="sub">1 Niv. 5 + 5 Niv. 4 sur les 6 pièces</p><div class="row"><span class="slot"><span class="gem l5"><i class="bag"></i></span>+36 %</span><span class="slot"><span class="gem l4"><i class="bag"></i></span>+24 %</span><span class="slot"><span class="gem l4"><i class="bag"></i></span>+24 %</span><span class="slot"><span class="gem l4"><i class="bag"></i></span>+24 %</span><span class="slot"><span class="gem l4"><i class="bag"></i></span>+24 %</span><span class="slot"><span class="gem l4"><i class="bag"></i></span>+24 %</span><span class="res good">= 156 %</span></div></div>
+<div class="shots"><figure><img src="img/k7.webp" width="480" height="509" decoding="async" alt="Boost de cristal" loading="lazy"><figcaption>Le total des 6 pièces : 156 %</figcaption></figure></div>
+
+<h2>Les deux préréglages : Normal et Combat</h2>
+<p>Le jeu permet d'enregistrer plusieurs <b>préréglages de cristaux</b>, c'est-à-dire plusieurs façons de poser vos cristaux, et de passer de l'un à l'autre en un geste. Au départ, ils s'appellent « Préréglage Cristal 1 », « Préréglage Cristal 2 », etc.</p>
+<div class="tip"><b>Rien n'est prêt à l'avance.</b> Le jeu ne fournit aucun préréglage de cristaux tout fait : chaque joueur crée les siens. Les captures de ce guide montrent des réglages créés à la main, à titre d'exemple : reproduisez-les dans votre jeu.</div><p>Nous vous conseillons d'en préparer deux et de les nommer <b>« Normal »</b> (le 1) et <b>« Combat »</b> (le 2), comme dans ce guide :</p>
+<table class="stack">
+<thead><tr><th>Préréglage</th><th>Sur chacune des 6 pièces</th><th>Quand l'utiliser</th></tr></thead>
+<tbody>
+<tr><td><b>Normal</b></td><td>1 Bagarreur, 1 Ranger, 1 Tireur</td><td>Tout le temps, et pour le Pit Fiercepaw</td></tr>
+<tr><td><b>Combat</b></td><td>1 PV, 1 DÉF, 1 du type de troupe que vous envoyez</td><td>Quand vous menez un camp de Daly, et contre d'autres joueurs</td></tr>
+</tbody></table>
+<p>Pour changer de préréglage, touchez le menu sous votre personnage <span class="k">6</span> et choisissez, par exemple « Combat » <span class="k">7</span>.</p><div class="shots"><figure><img src="img/k3.webp" width="480" height="627" decoding="async" alt="" loading="lazy"></figure></div>
+
+<h2>Changer un cristal, pas à pas</h2>
+<ol class="steps"><li><b>Choisir le préréglage</b>Menu sous le personnage <span class="k">6</span>, puis le préréglage à modifier <span class="k">7</span>.</li><li><b>Ouvrir une pièce</b>Touchez une pièce <span class="k">2</span>, puis le bouton « Cristal » <span class="k">8</span>. Ses 3 cristaux s'affichent au centre.</li><li><b>Ouvrir la liste</b>Touchez le cristal à remplacer <span class="k">9</span> : la fenêtre « Changer cristal » s'ouvre, avec vos cristaux rangés par type.</li><li><b>Choisir le nouveau cristal</b>Touchez le cristal voulu <span class="k">10</span>. Prenez le niveau le plus haut disponible.</li><li><b>Recommencer</b>Faites de même pour chacune des 6 pièces.</li></ol>
+<div class="shots"><figure><img src="img/k4.webp" width="480" height="767" decoding="async" alt="" loading="lazy"></figure><figure><img src="img/k5.webp" width="480" height="957" decoding="async" alt="" loading="lazy"></figure><figure><img src="img/k6.webp" width="480" height="957" decoding="async" alt="" loading="lazy"></figure></div>
+<div class="tip"><b>« Occupé »</b> sur un cristal : il est déjà posé sur une autre pièce. <b>Cristal barré</b> : vous ne pouvez pas le poser ici, car cette pièce porte déjà un cristal du même type.</div>
+
+<h2>Exemple complet</h2>
+<p>Vous attaquez un camp de Daly et vous envoyez des Tireurs. Avant de rallier :</p><div class="viz"><h3>Avant : préréglage « Normal »</h3><div class="pieces"><div class="piece"><b>Chapeau</b><div class="gems"><span class="gem l5"><i class="bag"></i></span><span class="gem l5"><i class="ran"></i></span><span class="gem l5"><i class="tir"></i></span></div></div><div class="piece"><b>Veste</b><div class="gems"><span class="gem l5"><i class="bag"></i></span><span class="gem l5"><i class="ran"></i></span><span class="gem l5"><i class="tir"></i></span></div></div><div class="piece"><b>Pantalon</b><div class="gems"><span class="gem l5"><i class="bag"></i></span><span class="gem l5"><i class="ran"></i></span><span class="gem l5"><i class="tir"></i></span></div></div><div class="piece"><b>Bottes</b><div class="gems"><span class="gem l5"><i class="bag"></i></span><span class="gem l5"><i class="ran"></i></span><span class="gem l5"><i class="tir"></i></span></div></div><div class="piece"><b>Lasso</b><div class="gems"><span class="gem l5"><i class="bag"></i></span><span class="gem l5"><i class="ran"></i></span><span class="gem l5"><i class="tir"></i></span></div></div><div class="piece"><b>Étui</b><div class="gems"><span class="gem l5"><i class="bag"></i></span><span class="gem l5"><i class="ran"></i></span><span class="gem l5"><i class="tir"></i></span></div></div></div><p class="arrow">↓</p><h3>Pour le camp : préréglage « Combat », on envoie des Tireurs</h3><div class="pieces"><div class="piece"><b>Chapeau</b><div class="gems"><span class="gem l5 new"><i class="pv"></i><em>PV</em></span><span class="gem l5 new"><i class="def"></i><em>DÉF</em></span><span class="gem l5"><i class="tir"></i></span></div></div><div class="piece"><b>Veste</b><div class="gems"><span class="gem l5 new"><i class="pv"></i><em>PV</em></span><span class="gem l5 new"><i class="def"></i><em>DÉF</em></span><span class="gem l5"><i class="tir"></i></span></div></div><div class="piece"><b>Pantalon</b><div class="gems"><span class="gem l5 new"><i class="pv"></i><em>PV</em></span><span class="gem l5 new"><i class="def"></i><em>DÉF</em></span><span class="gem l5"><i class="tir"></i></span></div></div><div class="piece"><b>Bottes</b><div class="gems"><span class="gem l5 new"><i class="pv"></i><em>PV</em></span><span class="gem l5 new"><i class="def"></i><em>DÉF</em></span><span class="gem l5"><i class="tir"></i></span></div></div><div class="piece"><b>Lasso</b><div class="gems"><span class="gem l5 new"><i class="pv"></i><em>PV</em></span><span class="gem l5 new"><i class="def"></i><em>DÉF</em></span><span class="gem l5"><i class="tir"></i></span></div></div><div class="piece"><b>Étui</b><div class="gems"><span class="gem l5 new"><i class="pv"></i><em>PV</em></span><span class="gem l5 new"><i class="def"></i><em>DÉF</em></span><span class="gem l5"><i class="tir"></i></span></div></div></div><p class="sub" style="margin-top:10px">Sur chaque pièce : 1 PV, 1 DÉF et 1 Tireur. Les cristaux encadrés en orange sont ceux qu'on a changés.</p><div class="legend"><span><span class="gem l5"><i class="bag"></i></span>Bagarreur</span><span><span class="gem l5"><i class="ran"></i></span>Ranger</span><span><span class="gem l5"><i class="tir"></i></span>Tireur</span><span><span class="gem l5"><i class="pv"></i></span>PV</span><span><span class="gem l5"><i class="def"></i></span>DÉF</span></div></div>
+<ol class="steps">
+<li><b>Passer en « Combat »</b>Menu sous le personnage, « Combat ».</li>
+<li><b>Vérifier chaque pièce</b>Sur les 6 pièces : 1 cristal PV, 1 cristal DÉF et 1 cristal <b>Tireur</b>. Si une pièce porte un cristal Ranger ou Bagarreur, remplacez-le par un Tireur.</li>
+<li><b>Après le camp</b>Revenez en « Normal ».</li>
+</ol>
+<h2>Selon votre nombre de préréglages</h2>
+<p>Le nombre de préréglages de cristaux disponibles dépend de votre niveau VIP (jusqu'à 6). Organisez-vous selon ce que vous avez :</p>
+<ol class="steps"><li><b>Peu de préréglages</b>Gardez « Normal » et un seul « Combat ». Avant un camp que vous menez, changez seulement le cristal de type sur chaque pièce.</li><li><b>Assez de préréglages</b>Gardez « Normal » et créez un préréglage de combat par type : 1 Bagarreur, 2 Ranger, 3 Tireur, comme pour le canon. Chacun porte, sur chaque pièce, 1 cristal d'attaque de son type, 1 DÉF et 1 PV. Avant un camp, il suffit de choisir le bon : plus aucun cristal à changer.</li></ol>
+</template>
+
+<template data-p="cristaux" data-l="en">
+<h1>Crystals</h1>
+<p class="lead">Crystals are stones you set into your character's gear. Each one gives your troops a % bonus. Picking the right ones can win a fight.</p>
+
+<h2>Key words</h2>
+<table class="stack">
+<thead><tr><th>Word</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td><b>ATK</b></td><td>Attack: the damage your troops deal.</td></tr>
+<tr><td><b>DEF</b></td><td>Defense: lowers the damage your troops take.</td></tr>
+<tr><td><b>HP</b></td><td>Hit points: how much your troops can take before getting wounded.</td></tr>
+<tr><td><b>Brawler, Ranger, Shooter</b></td><td>The 3 troop types in the game.</td></tr>
+</tbody></table>
+
+<h2>Where are the crystals?</h2>
+<p>Tap your avatar at the top left of the screen <span class="k">1</span>: the basic info page opens. Your character wears 6 gear pieces: hat, jacket, trousers, boots, lasso and holster <span class="k">2</span>. Small icons under each piece show the crystals set in it. Tap a piece, then the Crystal button: this opens the <b>Crystal screen</b> used in the rest of this page.</p><div class="shots"><figure><img src="img/k1.webp" width="480" height="309" decoding="async" alt="" loading="lazy"></figure><figure><img src="img/k2.webp" width="480" height="627" decoding="async" alt="" loading="lazy"></figure></div>
+<p>Each piece has <b>3 open slots</b> (the 4th, with a padlock, is locked). Key rule: <b>two crystals of the same type can't be on the same piece.</b></p>
+
+<h2>The 5 kinds of crystals</h2>
+<table class="stack">
+<thead><tr><th>Crystal</th><th>Colour</th><th>What it boosts</th></tr></thead>
+<tbody>
+<tr><td><b>Brawler</b></td><td><i class="dot" style="background:#c8302b"></i>Red, triangle</td><td>Brawlers</td></tr>
+<tr><td><b>Ranger</b></td><td><i class="dot" style="background:#3fa34d"></i>Green, long diamond</td><td>Rangers</td></tr>
+<tr><td><b>Shooter</b></td><td><i class="dot" style="background:#2fb3c4"></i>Turquoise, square</td><td>Shooters</td></tr>
+<tr><td><b>HP</b></td><td><i class="dot" style="background:#e0b521"></i>Yellow, round</td><td>Hit points of all your troops</td></tr>
+<tr><td><b>DEF</b></td><td><i class="dot" style="background:#e0b521"></i>Yellow, pentagon</td><td>Defense of all your troops</td></tr>
+</tbody></table>
+<div class="shots"><figure><img src="img/collection.webp" width="480" height="674" decoding="async" alt="Crystal collection overview" loading="lazy"><figcaption>Crystal preview button <span class="k">3</span> on the Crystal screen: the 5 kinds at every level</figcaption></figure></div>
+<h2>Where to get crystals?</h2>
+<p>Crystals come from various <b>chests</b> won during in-game <b>events</b>. The chest and the crystals inside depend on the event: take part in events to collect them.</p>
+<h2>Levels and upgrading</h2>
+<p>Each crystal has a level from 1 to 6, shown by its background colour. The "Combine" button merges <b>4 identical crystals</b> of one level into <b>1</b> of the next level. Example with a Brawler crystal:</p>
+<table class="stack">
+<thead><tr><th>Level</th><th>Background</th><th>Bonus</th><th>To make it</th></tr></thead>
+<tbody>
+<tr><td>Lv. 1</td><td><i class="dot" style="background:#7a7f86"></i>Dark grey</td><td class="n">+4%</td><td>Can't be made: you get it from chests</td></tr>
+<tr><td>Lv. 2</td><td><i class="dot" style="background:#7f97b3"></i>Grey-blue</td><td class="n">+10%</td><td>4 Lv. 1 crystals</td></tr>
+<tr><td>Lv. 3</td><td><i class="dot" style="background:#3fa34d"></i>Green</td><td class="n">+16%</td><td>4 Lv. 2 crystals</td></tr>
+<tr><td>Lv. 4</td><td><i class="dot" style="background:#2f7fc4"></i>Blue</td><td class="n">+24%</td><td>4 Lv. 3 crystals</td></tr>
+<tr><td>Lv. 5</td><td><i class="dot" style="background:#8e5cc4"></i>Purple</td><td class="n">+36%</td><td>4 Lv. 4 crystals</td></tr>
+<tr><td>Lv. 6</td><td><i class="dot" style="background:#e08a1e"></i>Orange</td><td class="n">+52%</td><td>4 Lv. 5 crystals</td></tr>
+</tbody></table><p>To merge, tap the combine button <span class="k">4</span> at the top right of the Crystal screen.</p>
+<div class="shots"><figure><img src="img/combiner.webp" width="480" height="733" decoding="async" alt="Combine crystal" loading="lazy"><figcaption>Combine: 4 Lv. 4 crystals make 1 Lv. 5</figcaption></figure></div>
+<div class="tip"><b>Careful when combining:</b> 4 crystals become 1, so you end up with fewer. You need <b>6 crystals of each kind</b> (one per piece), ideally all the same level. Simple rule: <b>only combine your extra crystals</b>, beyond the 6 you have set.<br><br><b>Example:</b> you have 6 Lv. 1 crystals, that's 6 × 4% = <b>24%</b>. If you combine 4 of them, you're left with 1 Lv. 2 and 2 Lv. 1, that's 10% + 4% + 4% = <b>18%</b>, and 3 empty pieces. You <b>lost</b> bonus. Wait until you have enough crystals to keep all 6 pieces filled.<br><br><b>The right way:</b> with 10 Lv. 1 crystals, set 6 (24%) and combine the 4 extras into 1 Lv. 2. Put it in place of a Lv. 1: 10% + 5 × 4% = <b>30%</b>. Now you gain.</div><div class="viz"><h3>Wrong way: combining when you only have 6 crystals</h3><p class="sub">6 Lv. 1 crystals set</p><div class="row"><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4%</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4%</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4%</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4%</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4%</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4%</span><span class="res ">= 24%</span></div><p class="arrow">↓ Combine 4 Lv. 1 crystals → 1 Lv. 2</p><p class="sub">1 Lv. 2 and 2 Lv. 1 left, 3 empty pieces</p><div class="row"><span class="slot"><span class="gem l2 new"><i class="bag"></i></span>+10%</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4%</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4%</span><span class="slot"><span class="gem empty"></span>0</span><span class="slot"><span class="gem empty"></span>0</span><span class="slot"><span class="gem empty"></span>0</span><span class="res bad">= 18%</span></div></div><div class="viz"><h3>Right way: only combine your extra crystals</h3><p class="sub">10 crystals: 6 set + 4 extra</p><div class="row"><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4%</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4%</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4%</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4%</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4%</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4%</span><span class="extra row"><span class="slot"><span class="gem l1"><i class="bag"></i></span>extra</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>extra</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>extra</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>extra</span></span><span class="res ">= 24%</span></div><p class="arrow">↓ Combine 4 Lv. 1 crystals → 1 Lv. 2</p><p class="sub">The Lv. 2 replaces a Lv. 1, all 6 pieces stay filled</p><div class="row"><span class="slot"><span class="gem l2 new"><i class="bag"></i></span>+10%</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4%</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4%</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4%</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4%</span><span class="slot"><span class="gem l1"><i class="bag"></i></span>+4%</span><span class="res good">= 30%</span></div></div>
+<h2>Check your total</h2>
+<p>On the Crystal screen, tap the list button <span class="k">5</span>: the crystal boost window shows the total of your 6 pieces. Bonuses add up. Example: 1 Lv. 5 crystal (36%) and 5 Lv. 4 crystals (5 × 24%) = <b>156%</b>.</p><div class="viz"><p class="sub">1 Lv. 5 + 5 Lv. 4 on the 6 pieces</p><div class="row"><span class="slot"><span class="gem l5"><i class="bag"></i></span>+36%</span><span class="slot"><span class="gem l4"><i class="bag"></i></span>+24%</span><span class="slot"><span class="gem l4"><i class="bag"></i></span>+24%</span><span class="slot"><span class="gem l4"><i class="bag"></i></span>+24%</span><span class="slot"><span class="gem l4"><i class="bag"></i></span>+24%</span><span class="slot"><span class="gem l4"><i class="bag"></i></span>+24%</span><span class="res good">= 156%</span></div></div>
+<div class="shots"><figure><img src="img/k7.webp" width="480" height="509" decoding="async" alt="Crystal boost" loading="lazy"><figcaption>Total of the 6 pieces: 156%</figcaption></figure></div>
+
+<h2>The two presets: Normal and Combat</h2>
+<p>The game lets you save several <b>crystal presets</b>, meaning several ways of placing your crystals, and switch between them in one tap. By default they are called "Crystal Preset 1", "Crystal Preset 2", and so on.</p>
+<div class="tip"><b>Nothing is ready-made.</b> The game gives you no crystal preset out of the box: every player creates their own. The screenshots in this guide show setups made by hand, as an example: copy them in your own game.</div><p>We suggest you set up two and name them <b>"Normal"</b> (preset 1) and <b>"Combat"</b> (preset 2), as in this guide:</p>
+<table class="stack">
+<thead><tr><th>Preset</th><th>On each of the 6 pieces</th><th>When to use it</th></tr></thead>
+<tbody>
+<tr><td><b>Normal</b></td><td>1 Brawler, 1 Ranger, 1 Shooter</td><td>All the time, and for the Fiercepaw Pit</td></tr>
+<tr><td><b>Combat</b></td><td>1 HP, 1 DEF, 1 of the troop type you send</td><td>When you lead a Daly's Camp, and against other players</td></tr>
+</tbody></table>
+<p>To switch, tap the menu under your character <span class="k">6</span> and pick one, for example "Combat" <span class="k">7</span>.</p><div class="shots"><figure><img src="img/k3.webp" width="480" height="627" decoding="async" alt="" loading="lazy"></figure></div>
+
+<h2>Change a crystal, step by step</h2>
+<ol class="steps"><li><b>Pick the preset</b>Menu under your character <span class="k">6</span>, then the preset to edit <span class="k">7</span>.</li><li><b>Open a piece</b>Tap a piece <span class="k">2</span>, then the Crystal button <span class="k">8</span>. Its 3 crystals show in the middle.</li><li><b>Open the list</b>Tap the crystal to replace <span class="k">9</span>: the change crystal window opens, with your crystals sorted by type.</li><li><b>Pick the new crystal</b>Tap the one you want <span class="k">10</span>. Take the highest level you have.</li><li><b>Repeat</b>Do the same for each of the 6 pieces.</li></ol>
+<div class="shots"><figure><img src="img/k4.webp" width="480" height="767" decoding="async" alt="" loading="lazy"></figure><figure><img src="img/k5.webp" width="480" height="957" decoding="async" alt="" loading="lazy"></figure><figure><img src="img/k6.webp" width="480" height="957" decoding="async" alt="" loading="lazy"></figure></div>
+<div class="tip"><b>"In use"</b> on a crystal: it's already set on another piece. <b>Crossed-out crystal</b>: you can't set it here, because this piece already has a crystal of the same type.</div>
+
+<h2>Full example</h2>
+<p>You attack a Daly's Camp and send Shooters. Before rallying:</p><div class="viz"><h3>Before: "Normal" preset</h3><div class="pieces"><div class="piece"><b>Hat</b><div class="gems"><span class="gem l5"><i class="bag"></i></span><span class="gem l5"><i class="ran"></i></span><span class="gem l5"><i class="tir"></i></span></div></div><div class="piece"><b>Jacket</b><div class="gems"><span class="gem l5"><i class="bag"></i></span><span class="gem l5"><i class="ran"></i></span><span class="gem l5"><i class="tir"></i></span></div></div><div class="piece"><b>Trousers</b><div class="gems"><span class="gem l5"><i class="bag"></i></span><span class="gem l5"><i class="ran"></i></span><span class="gem l5"><i class="tir"></i></span></div></div><div class="piece"><b>Boots</b><div class="gems"><span class="gem l5"><i class="bag"></i></span><span class="gem l5"><i class="ran"></i></span><span class="gem l5"><i class="tir"></i></span></div></div><div class="piece"><b>Lasso</b><div class="gems"><span class="gem l5"><i class="bag"></i></span><span class="gem l5"><i class="ran"></i></span><span class="gem l5"><i class="tir"></i></span></div></div><div class="piece"><b>Holster</b><div class="gems"><span class="gem l5"><i class="bag"></i></span><span class="gem l5"><i class="ran"></i></span><span class="gem l5"><i class="tir"></i></span></div></div></div><p class="arrow">↓</p><h3>For the camp: "Combat" preset, sending Shooters</h3><div class="pieces"><div class="piece"><b>Hat</b><div class="gems"><span class="gem l5 new"><i class="pv"></i><em>HP</em></span><span class="gem l5 new"><i class="def"></i><em>DEF</em></span><span class="gem l5"><i class="tir"></i></span></div></div><div class="piece"><b>Jacket</b><div class="gems"><span class="gem l5 new"><i class="pv"></i><em>HP</em></span><span class="gem l5 new"><i class="def"></i><em>DEF</em></span><span class="gem l5"><i class="tir"></i></span></div></div><div class="piece"><b>Trousers</b><div class="gems"><span class="gem l5 new"><i class="pv"></i><em>HP</em></span><span class="gem l5 new"><i class="def"></i><em>DEF</em></span><span class="gem l5"><i class="tir"></i></span></div></div><div class="piece"><b>Boots</b><div class="gems"><span class="gem l5 new"><i class="pv"></i><em>HP</em></span><span class="gem l5 new"><i class="def"></i><em>DEF</em></span><span class="gem l5"><i class="tir"></i></span></div></div><div class="piece"><b>Lasso</b><div class="gems"><span class="gem l5 new"><i class="pv"></i><em>HP</em></span><span class="gem l5 new"><i class="def"></i><em>DEF</em></span><span class="gem l5"><i class="tir"></i></span></div></div><div class="piece"><b>Holster</b><div class="gems"><span class="gem l5 new"><i class="pv"></i><em>HP</em></span><span class="gem l5 new"><i class="def"></i><em>DEF</em></span><span class="gem l5"><i class="tir"></i></span></div></div></div><p class="sub" style="margin-top:10px">On each piece: 1 HP, 1 DEF and 1 Shooter. Crystals outlined in orange are the ones that changed.</p><div class="legend"><span><span class="gem l5"><i class="bag"></i></span>Brawler</span><span><span class="gem l5"><i class="ran"></i></span>Ranger</span><span><span class="gem l5"><i class="tir"></i></span>Shooter</span><span><span class="gem l5"><i class="pv"></i></span>HP</span><span><span class="gem l5"><i class="def"></i></span>DEF</span></div></div>
+<ol class="steps">
+<li><b>Switch to "Combat"</b>Menu under your character, "Combat".</li>
+<li><b>Check each piece</b>On all 6 pieces: 1 HP crystal, 1 DEF crystal and 1 <b>Shooter</b> crystal. If a piece has a Ranger or Brawler crystal, replace it with a Shooter one.</li>
+<li><b>After the camp</b>Go back to "Normal".</li>
+</ol>
+<h2>Depending on how many presets you have</h2>
+<p>How many crystal presets you get depends on your VIP level (up to 6). Organise yourself with what you have:</p>
+<ol class="steps"><li><b>Few presets</b>Keep "Normal" and a single "Combat". Before a camp you lead, only swap the troop-type crystal on each piece.</li><li><b>Enough presets</b>Keep "Normal" and make one combat preset per type: 1 Brawler, 2 Ranger, 3 Shooter, like for the cannon. Each one holds, on every piece, 1 attack crystal of its type, 1 DEF and 1 HP. Before a camp, just pick the right one: no crystal to swap.</li></ol>
+</template>
+
+<template data-p="canon" data-l="fr">
+<h1>Canon Longhorn</h1>
+<p class="lead">Le Canon Longhorn donne des bonus à vos troupes. Il a 6 composants, et vous choisissez pour chacun quel type de troupe il renforce.</p>
+
+<h2>Les icônes à connaître</h2>
+<p>Sur chaque composant, une petite icône en haut à gauche indique le type de troupe qu'il renforce :</p>
+<table class="stack">
+<thead><tr><th>Icône</th><th>Type renforcé</th></tr></thead>
+<tbody>
+<tr><td>Hache</td><td><b>Bagarreur</b></td></tr>
+<tr><td>Tête de cheval</td><td><b>Ranger</b></td></tr>
+<tr><td>Fusil</td><td><b>Tireur</b></td></tr>
+<tr><td>Trois losanges</td><td><b>Multi-troupes</b> : un petit bonus pour tous les types</td></tr>
+</tbody></table>
+<div class="tip">Un bonus « de type » est environ deux fois plus fort qu'un bonus multi-troupes, mais il ne sert qu'à ce type. Exemple sur un composant : ATQ Tireur +6,85 % contre ATQ toutes troupes +3,41 %. Comme on envoie un seul type de troupe sur un camp, on choisit le bonus de ce type.</div>
+
+<h2>Les préréglages</h2>
+<p>Un préréglage, c'est une façon de régler les 6 composants, enregistrée pour pouvoir la remettre en un geste. Le jeu offre 6 emplacements, à remplir vous-même. <b>Seul le préréglage sélectionné est actif.</b></p>
+<div class="tip"><b>Rien n'est prêt à l'avance.</b> Le jeu ne fournit aucun préréglage de canon tout fait : chaque joueur crée les siens. Les captures de ce guide montrent des réglages créés à la main, à titre d'exemple : reproduisez-les dans votre jeu.</div>
+<p>Le plus simple : créer <b>un préréglage par type de troupe</b>.</p>
+<table class="stack">
+<thead><tr><th>Préréglage</th><th>Composants</th></tr></thead>
+<tbody>
+<tr><td><b>1 - Bagarreur</b></td><td>Le maximum en Bagarreur, le reste en multi-troupes</td></tr>
+<tr><td><b>2 - Ranger</b></td><td>Le maximum en Ranger, le reste en multi-troupes</td></tr>
+<tr><td><b>3 - Tireur</b></td><td>Le maximum en Tireur, le reste en multi-troupes</td></tr>
+</tbody></table>
+<p>Ce tableau est un exemple : <b>l'ordre est libre</b>, chacun numérote ses préréglages comme il veut. Ajoutez aussi un <b>préréglage mixte</b> (2 composants de chaque type) : c'est le réglage standard à garder par défaut, et vous passez sur le préréglage d'un type quand vous menez un camp.</p><p><b>Pourquoi « le reste en multi-troupes » ?</b> Certains composants ne proposent pas tous les types. Par exemple, la Bêche de Crosse propose Tireur, Bagarreur ou Multi-troupes, mais pas Ranger. Dans le préréglage Ranger, on lui met donc Multi-troupes.</p>
+<div class="shots"><figure><img src="img/preset.webp" width="480" height="957" decoding="async" alt="Préréglage Ranger" loading="lazy"><figcaption>Préréglage Ranger : 4 Ranger, 2 multi-troupes</figcaption></figure><figure><img src="img/bonus.webp" width="480" height="957" decoding="async" alt="Changer de bonus" loading="lazy"><figcaption>Ce composant n'a pas de boost Ranger</figcaption></figure></div>
+
+<h2>Créer ses préréglages (une seule fois)</h2>
+<ol class="steps"><li><b>Ouvrir le canon</b>Allez sur l'écran du Canon Longhorn.</li><li><b>Ouvrir les préréglages</b>Touchez « Préréglage » <span class="k">1</span>, puis « Modifier le plan » <span class="k">2</span>.</li><li><b>Choisir l'onglet</b>En haut, sélectionnez le préréglage à régler <span class="k">3</span>, par exemple « Préréglage 1 » pour les Bagarreurs.</li><li><b>Régler un composant</b>Touchez les flèches en rond <span class="k">4</span> sur un composant : la fenêtre « Changer de bonus » s'ouvre. Cochez le type voulu <span class="k">5</span>, puis « Switch » <span class="k">6</span>. Si le type n'existe pas pour ce composant, cochez « Multi-troupes ».</li><li><b>Faire les 6 composants</b>Répétez pour chacun des 6 composants.</li><li><b>Les autres préréglages</b>Recommencez avec le préréglage 2 pour les Rangers, le 3 pour les Tireurs, puis le 4 en mixte (2 composants de chaque type).</li></ol><div class="shots"><figure><img src="img/n1.webp" width="480" height="957" decoding="async" alt="" loading="lazy"></figure><figure><img src="img/n2.webp" width="480" height="957" decoding="async" alt="" loading="lazy"></figure><figure><img src="img/n3.webp" width="480" height="957" decoding="async" alt="" loading="lazy"></figure></div>
+
+<h2>Avant un camp que vous menez</h2>
+<ol class="steps"><li><b>Choisir le bon préréglage</b>Sur l'écran du canon, touchez « Préréglage » <span class="k">1</span> et sélectionnez celui du type de troupe que vous envoyez <span class="k">7</span>. C'est tout, pas besoin de « Modifier le plan ».</li><li><b>Après le camp</b>Revenez sur votre préréglage mixte.</li></ol>
+<div class="shots"><figure><img src="img/n4.webp" width="480" height="957" decoding="async" alt="" loading="lazy"><figcaption>Le préréglage coché est celui qui est actif</figcaption></figure></div>
+</template>
+
+<template data-p="canon" data-l="en">
+<h1>Longhorn Cannon</h1>
+<p class="lead">The Longhorn Cannon gives bonuses to your troops. It has 6 components, and for each one you choose which troop type it boosts.</p>
+
+<h2>The icons</h2>
+<p>A small icon at the top left of each component shows which troop type it boosts:</p>
+<table class="stack">
+<thead><tr><th>Icon</th><th>Type boosted</th></tr></thead>
+<tbody>
+<tr><td>Axe</td><td><b>Brawler</b></td></tr>
+<tr><td>Horse head</td><td><b>Ranger</b></td></tr>
+<tr><td>Rifle</td><td><b>Shooter</b></td></tr>
+<tr><td>Three diamonds</td><td><b>Multi-troop</b>: a small bonus for every type</td></tr>
+</tbody></table>
+<div class="tip">A "type" bonus is about twice as strong as a multi-troop bonus, but only helps that type. Example on one component: Shooter ATK +6.85% versus all-troop ATK +3.41%. Since you send a single troop type to a camp, pick that type's bonus.</div>
+
+<h2>Presets</h2>
+<p>A preset is a saved way of setting the 6 components, so you can put it back in one tap. The game gives you 6 slots to fill yourself. <b>Only the selected preset is active.</b></p>
+<div class="tip"><b>Nothing is ready-made.</b> The game gives you no cannon preset out of the box: every player creates their own. The screenshots in this guide show setups made by hand, as an example: copy them in your own game.</div>
+<p>The easiest way: make <b>one preset per troop type</b>.</p>
+<table class="stack">
+<thead><tr><th>Preset</th><th>Components</th></tr></thead>
+<tbody>
+<tr><td><b>1 - Brawler</b></td><td>As many Brawler as possible, the rest multi-troop</td></tr>
+<tr><td><b>2 - Ranger</b></td><td>As many Ranger as possible, the rest multi-troop</td></tr>
+<tr><td><b>3 - Shooter</b></td><td>As many Shooter as possible, the rest multi-troop</td></tr>
+</tbody></table>
+<p>This table is an example: <b>the order is up to you</b>, everyone numbers their presets as they like. Also add a <b>mixed preset</b> (2 components of each type): it's the standard setup to keep by default, and you switch to a type preset when you lead a camp.</p><p><b>Why "the rest multi-troop"?</b> Some components don't offer every type. For example, the "Bêche de Crosse" component offers Shooter, Brawler or Multi-troop, but not Ranger. In the Ranger preset, it gets Multi-troop.</p>
+<div class="shots"><figure><img src="img/preset.webp" width="480" height="957" decoding="async" alt="Ranger preset" loading="lazy"><figcaption>Ranger preset: 4 Ranger, 2 multi-troop</figcaption></figure><figure><img src="img/bonus.webp" width="480" height="957" decoding="async" alt="Change bonus" loading="lazy"><figcaption>This component has no Ranger boost</figcaption></figure></div>
+
+<h2>Make your presets (once)</h2>
+<ol class="steps"><li><b>Open the cannon</b>Go to the Longhorn Cannon screen.</li><li><b>Open presets</b>Tap Preset <span class="k">1</span>, then Edit plan <span class="k">2</span>.</li><li><b>Pick the tab</b>At the top, select the preset to set up <span class="k">3</span>, for example preset 1 for Brawlers.</li><li><b>Set a component</b>Tap the circular arrows <span class="k">4</span> on a component: the change bonus window opens. Tick the type you want <span class="k">5</span>, then Switch <span class="k">6</span>. If the type doesn't exist for this component, tick Multi-troop.</li><li><b>Do all 6 components</b>Repeat for each of the 6 components.</li><li><b>The other presets</b>Do it again with preset 2 for Rangers, preset 3 for Shooters, then preset 4 as the mixed one (2 components of each type).</li></ol><div class="shots"><figure><img src="img/n1.webp" width="480" height="957" decoding="async" alt="" loading="lazy"></figure><figure><img src="img/n2.webp" width="480" height="957" decoding="async" alt="" loading="lazy"></figure><figure><img src="img/n3.webp" width="480" height="957" decoding="async" alt="" loading="lazy"></figure></div>
+
+<h2>Before a camp you lead</h2>
+<ol class="steps"><li><b>Pick the right preset</b>On the cannon screen, tap Preset <span class="k">1</span> and select the one for the troop type you send <span class="k">7</span>. That's it, no need for Edit plan.</li><li><b>After the camp</b>Go back to your mixed preset.</li></ol>
+<div class="shots"><figure><img src="img/n4.webp" width="480" height="957" decoding="async" alt="" loading="lazy"><figcaption>The ticked preset is the active one</figcaption></figure></div>
+</template>
+
+
+<template data-p="credits" data-l="fr">
+<h1>Crédits Frontière</h1>
+<p class="lead">Les Crédits Frontière sont une monnaie du jeu. Vous pouvez en récupérer <b>environ 15 gratuitement chaque jour</b> en vous connectant au site officiel de West Game II.</p>
+<h2>Le lien du site</h2><p>Ouvrez le site officiel dans votre navigateur :</p><p><a class="go" href="https://www.westgame2-mobile.com/en-us" target="_blank" rel="noopener">westgame2-mobile.com</a></p><p>Si vous l'avez dans votre jeu, vous pouvez aussi passer par Options, puis « Communauté », puis « Website ».</p>
+<h2>Étape 1 : copier votre code de sécurité (dans le jeu)</h2><ol class="steps"><li><b>Ouvrir le profil</b>Sur la carte, touchez votre avatar en haut à gauche <span class="k">1</span>, puis « Options » en bas à droite <span class="k">2</span>.<div class="shots"><figure><img src="img/k1.webp" width="480" height="309" decoding="async" alt="" loading="lazy"></figure><figure><img src="img/f1.webp" width="480" height="953" decoding="async" alt="" loading="lazy"></figure></div></li><li><b>Code de sécurité</b>Touchez « Code de sécurité » <span class="k">3</span>.<div class="shots"><figure><img src="img/f2.webp" width="480" height="635" decoding="async" alt="" loading="lazy"></figure></div></li><li><b>Copier le code</b>Touchez « Obtenir le code » <span class="k">4</span>, puis « Copier le code » <span class="k">5</span>.<div class="shots"><figure><img src="img/f3.webp" width="480" height="334" decoding="async" alt="" loading="lazy"></figure></div></li></ol><div class="tip"><b>Attention :</b> ce code sert à vous connecter et à valider des paiements. <b>Ne le donnez à personne</b>, même pas à un membre de l'alliance : collez-le uniquement sur le site officiel.</div>
+<h2>Étape 2 : se connecter au site</h2><ol class="steps"><li><b>Ouvrir le site</b>Ouvrez le lien et touchez « LOGIN » en haut à droite <span class="k">6</span>.<div class="shots"><figure><img src="img/f4.webp" width="480" height="680" decoding="async" alt="" loading="lazy"></figure></div></li><li><b>Coller le code</b>Collez votre code dans le champ « Security Code » <span class="k">7</span>, puis touchez « LOGIN » <span class="k">8</span>.<div class="shots"><figure><img src="img/f5.webp" width="480" height="859" decoding="async" alt="" loading="lazy"></figure></div></li></ol>
+<h2>Étape 3 : récupérer le cadeau</h2><ol class="steps"><li><b>Aller au coffre</b>Ouvrez le menu ☰ en haut à gauche, puis touchez « VAULT » <span class="k">9</span>.<div class="shots"><figure><img src="img/f6.webp" width="480" height="517" decoding="async" alt="" loading="lazy"></figure></div></li><li><b>Réclamer</b>Dans « Daily Free Gift », touchez « CLAIM NOW » <span class="k">10</span>.<div class="shots"><figure><img src="img/f7.webp" width="480" height="660" decoding="async" alt="" loading="lazy"></figure></div></li><li><b>C'est livré</b>Les Crédits Frontière arrivent dans le courrier du jeu.<div class="shots"><figure><img src="img/f8.webp" width="480" height="717" decoding="async" alt="" loading="lazy"><figcaption>Message de confirmation : 15 Crédits Frontière</figcaption></figure></div></li></ol><div class="tip">Le cadeau gratuit est <b>quotidien</b> : revenez chaque jour sur le site.</div>
+</template>
+<template data-p="credits" data-l="en">
+<h1>Frontier Credits</h1>
+<p class="lead">Frontier Credits are an in-game currency. You can get <b>about 15 free every day</b> by logging in to the official West Game II website.</p>
+<h2>The website link</h2><p>Open the official website in your browser:</p><p><a class="go" href="https://www.westgame2-mobile.com/en-us" target="_blank" rel="noopener">westgame2-mobile.com</a></p><p>If your game has it, you can also go through Options, then Community, then Website.</p>
+<h2>Step 1: copy your security code (in the game)</h2><ol class="steps"><li><b>Open your profile</b>On the map, tap your avatar at the top left <span class="k">1</span>, then Options at the bottom right <span class="k">2</span>.<div class="shots"><figure><img src="img/k1.webp" width="480" height="309" decoding="async" alt="" loading="lazy"></figure><figure><img src="img/f1.webp" width="480" height="953" decoding="async" alt="" loading="lazy"></figure></div></li><li><b>Security code</b>Tap Security Code <span class="k">3</span>.<div class="shots"><figure><img src="img/f2.webp" width="480" height="635" decoding="async" alt="" loading="lazy"></figure></div></li><li><b>Copy the code</b>Tap Get Code <span class="k">4</span>, then Copy Code <span class="k">5</span>.<div class="shots"><figure><img src="img/f3.webp" width="480" height="334" decoding="async" alt="" loading="lazy"></figure></div></li></ol><div class="tip"><b>Careful:</b> this code logs you in and confirms payments. <b>Never give it to anyone</b>, not even an alliance member: only paste it on the official website.</div>
+<h2>Step 2: log in to the website</h2><ol class="steps"><li><b>Open the website</b>Open the link and tap LOGIN at the top right <span class="k">6</span>.<div class="shots"><figure><img src="img/f4.webp" width="480" height="680" decoding="async" alt="" loading="lazy"></figure></div></li><li><b>Paste the code</b>Paste your code in the Security Code field <span class="k">7</span>, then tap LOGIN <span class="k">8</span>.<div class="shots"><figure><img src="img/f5.webp" width="480" height="859" decoding="async" alt="" loading="lazy"></figure></div></li></ol>
+<h2>Step 3: claim the gift</h2><ol class="steps"><li><b>Go to the vault</b>Open the ☰ menu at the top left, then tap VAULT <span class="k">9</span>.<div class="shots"><figure><img src="img/f6.webp" width="480" height="517" decoding="async" alt="" loading="lazy"></figure></div></li><li><b>Claim</b>In Daily Free Gift, tap CLAIM NOW <span class="k">10</span>.<div class="shots"><figure><img src="img/f7.webp" width="480" height="660" decoding="async" alt="" loading="lazy"></figure></div></li><li><b>Delivered</b>The Frontier Credits arrive in your in-game mail.<div class="shots"><figure><img src="img/f8.webp" width="480" height="717" decoding="async" alt="" loading="lazy"><figcaption>Confirmation message: 15 Frontier Credits</figcaption></figure></div></li></ol><div class="tip">The free gift is <b>daily</b>: come back to the website every day.</div>
+</template>
+<template data-p="rallye" data-l="fr">
+<h1>Ralliements et Pit</h1>
+<p class="lead">Un ralliement, c'est plusieurs joueurs qui attaquent ensemble la même cible. On peut en lancer un ou rejoindre celui d'un autre. Le geste est le même pour les camps de Daly, les chariots de Daly et l'ours du Pit : seules les règles de troupes changent.</p>
+<h2>Le vocabulaire</h2>
+<table class="stack"><thead><tr><th>Mot</th><th>Ce que ça veut dire</th></tr></thead><tbody><tr><td><b>Meneur</b></td><td>Le joueur qui lance le ralliement. Son premier héros porte un petit drapeau.</td></tr><tr><td><b>Rec.</b></td><td>Le type de troupe recommandé par le meneur (icône hache, cheval ou fusil).</td></tr><tr><td><b>Formation</b></td><td>Un ensemble héros + troupes que vous enregistrez pour le réutiliser en un geste.</td></tr><tr><td><b>Réglage standard</b></td><td>Cristaux « Normal » et canon mixte (2 composants de chaque type) : bon partout, sans rien changer.</td></tr></tbody></table>
+
+<h2>La page de sélection</h2>
+<p>Elle s'ouvre avant chaque marche, que vous lanciez ou rejoigniez un ralliement.</p>
+<div class="shots"><figure><img src="img/r1.webp" width="480" height="953" decoding="async" alt="" loading="lazy"></figure></div>
+<ol class="steps"><li><b>Vos formations</b>Les onglets <span class="k">1</span> : chacun charge une formation enregistrée. Leur nom est libre, par exemple « Tir », « Hac » et « Che » pour Tireur, Bagarreur (hache) et Ranger (cheval).</li><li><b>Enregistrer</b>Le bouton disquette <span class="k">2</span> sauvegarde la formation affichée.</li><li><b>Capacité</b>Le nombre de soldats envoyés sur le maximum possible <span class="k">3</span>. Remplissez-la au maximum.</li><li><b>Les 3 héros</b><span class="k">4</span> Mettez 3 héros du même type que vos troupes. Le premier, avec le drapeau, mène la marche.</li><li><b>Canon et cristaux</b>Le bouton « Ajuster » <span class="k">5</span> change le canon et les cristaux sans quitter cet écran.</li><li><b>Les troupes</b>Les curseurs <span class="k">6</span> règlent le nombre de soldats de chaque sorte.</li><li><b>Partir</b>« Marcher » <span class="k">7</span> envoie la marche.</li></ol>
+
+<div class="tip">Pas encore de formations ? Elles se préparent une seule fois, voir la page <b>Troupes et formations</b>. Une formation n'enregistre pas le canon ni les cristaux : ceux-là se règlent avec « Ajuster » <span class="k">5</span>, comme expliqué ci-dessous.</div>
+<p><a class="go" href="#troupes">Troupes et formations</a></p>
+
+<h2>Canon et cristaux : quand les changer ?</h2>
+<p>Gardez par défaut le <b>réglage standard</b>. Le réglage exact compte surtout quand <b>vous êtes le meneur</b>, c'est-à-dire quand vous lancez vous-même un camp ou un ralliement.</p>
+<ol class="steps"><li><b>Ouvrir</b>Dans la page de sélection, touchez « Ajuster » <span class="k">5</span> : la fenêtre « Plan préréglé » s'ouvre.</li><li><b>Cristaux</b>Onglet « Cristal » <span class="k">8</span> : choisissez « Combat » puis touchez « Switch » <span class="k">10</span>.</li><li><b>Canon</b>Onglet « Préréglage du Canon Longhorn » <span class="k">9</span> : choisissez le préréglage du type envoyé, puis « Switch » <span class="k">10</span>.</li><li><b>Après</b>Revenez au réglage standard.</li></ol>
+<div class="shots"><figure><img src="img/r2.webp" width="480" height="737" decoding="async" alt="" loading="lazy"></figure></div>
+<p><a class="go" href="#cristaux">Page Cristaux</a> <a class="go" href="#canon">Page Canon</a></p>
+
+<h2>Lancer un ralliement (meneur)</h2>
+<div class="shots"><figure><img src="img/l1.webp" width="480" height="497" decoding="async" alt="" loading="lazy"></figure></div>
+<p>Sur la page de sélection, la ligne « Formation des troupes » <span class="k">11</span> a trois cases : Ranger (cheval), Tireur (fusil) et Bagarreur (hache).</p>
+<div class="tip"><b>Très important.</b> Quand vous lancez un ralliement pour une carte (camp de Daly) ou pour l'ours, <b>cochez la catégorie de troupes à envoyer</b>. Pour un ralliement multi (tous types), <b>cochez les trois cases</b>. C'est ce choix qui s'affiche dans « Rec. » chez les autres joueurs.</div>
+<div class="shots"><figure class="wide"><img src="img/l2.webp" width="480" height="70" decoding="async" alt="" loading="lazy"><figcaption>Uniquement des Tireurs : une seule case</figcaption></figure><figure class="wide"><img src="img/l3.webp" width="480" height="70" decoding="async" alt="" loading="lazy"><figcaption>Ralliement multi : les trois cases</figcaption></figure></div>
+<p>Pour les chariots de Daly, pas besoin d'indiquer de catégorie : un ralliement mixte, sans catégorie, convient.</p>
+<p>La roue à côté de « Sans limites » <span class="k">12</span> ouvre la fenêtre « Fixer la limite des troupes » : vous y cochez un tier minimum recommandé, par exemple « ≥ T9 » <span class="k">13</span>, puis « Valider ». Pour les cartes, le minimum à fixer est indiqué sur la page <b>Lancer une carte</b>.</p><p><a class="go" href="#carte">Lancer une carte</a></p>
+<div class="shots"><figure><img src="img/l4.webp" width="480" height="617" decoding="async" alt="" loading="lazy"></figure></div>
+
+<h2>Rejoindre un ralliement</h2>
+<div class="shots"><figure><img src="img/r3.webp" width="480" height="953" decoding="async" alt="" loading="lazy"></figure><figure><img src="img/r4.webp" width="480" height="867" decoding="async" alt="" loading="lazy"><figcaption>Tout le monde a envoyé des Bagarreurs</figcaption></figure></div>
+<ol class="steps"><li><b>Regarder « Rec. »</b>Dans la liste « Attaquer en ralliement », l'icône <span class="k">14</span> indique le type demandé par le meneur.</li><li><b>Envoyer ce type</b>Rejoignez avec votre formation de ce type. Dans le détail du ralliement, la ligne <span class="k">15</span> montre ce que chacun a envoyé : ici, uniquement des Bagarreurs.</li><li><b>Auto-ralliement</b>Le bouton « Auto-ralliement » <span class="k">16</span> rejoint les ralliements automatiquement, mais <b>uniquement ceux des chariots de Daly</b>. Il ne marche ni pour les camps de Daly, ni pour l'ours : ceux-là, rejoignez-les à la main. Activez-le pour les chariots.</li></ol>
+<div class="tip">Il existe aussi des ralliements dont le type n'est pas défini par un joueur : ils rapportent moins.</div>
+
+<h2>Le Pit Fiercepaw (l'ours)</h2>
+<ol class="steps"><li><b>Aller vite</b>Les places dans les ralliements de l'ours partent très vite. Ne perdez pas de temps : gardez le réglage standard.</li><li><b>Remplir au maximum</b>Plus vous envoyez de soldats, plus vous faites de dégâts.</li><li><b>Un seul type de troupe</b>Envoyez une formation enregistrée d'un seul type, celui indiqué dans « Rec. ». Un ralliement de troupes d'un même type fait plus de dégâts qu'un ralliement de troupes mélangées.</li></ol>
+</template>
+<template data-p="rallye" data-l="en">
+<h1>Rallies and Pit</h1>
+<p class="lead">A rally is several players attacking the same target together. You can launch one or join someone else's. It works the same for Daly's Camps, Daly's Wagons and the Pit bear: only the troop rules change.</p>
+<h2>Key words</h2>
+<table class="stack"><thead><tr><th>Word</th><th>What it means</th></tr></thead><tbody><tr><td><b>Leader</b></td><td>The player who launches the rally. Their first hero has a small flag.</td></tr><tr><td><b>Rec.</b></td><td>The troop type recommended by the leader (axe, horse or rifle icon).</td></tr><tr><td><b>Formation</b></td><td>A set of heroes + troops you save to reuse in one tap.</td></tr><tr><td><b>Standard setup</b></td><td>"Normal" crystals and a mixed cannon (2 components of each type): good everywhere, nothing to change.</td></tr></tbody></table>
+
+<h2>The selection page</h2>
+<p>It opens before every march, whether you launch or join a rally.</p>
+<div class="shots"><figure><img src="img/r1.webp" width="480" height="953" decoding="async" alt="" loading="lazy"></figure></div>
+<ol class="steps"><li><b>Your formations</b>The tabs <span class="k">1</span>: each one loads a saved formation. Name them as you like, for example "Tir", "Hac" and "Che" for Shooter, Brawler (axe) and Ranger (horse).</li><li><b>Save</b>The disk button <span class="k">2</span> saves the formation shown.</li><li><b>Capacity</b>Soldiers sent out of the maximum <span class="k">3</span>. Fill it to the max.</li><li><b>The 3 heroes</b><span class="k">4</span> Use 3 heroes of the same type as your troops. The first one, with the flag, leads the march.</li><li><b>Cannon and crystals</b>The Adjust button <span class="k">5</span> changes cannon and crystals without leaving this screen.</li><li><b>Troops</b>The sliders <span class="k">6</span> set how many soldiers of each kind.</li><li><b>Go</b>March <span class="k">7</span> sends the march.</li></ol>
+
+<div class="tip">No formations yet? You prepare them once, see the <b>Troops and formations</b> page. A formation doesn't save the cannon or crystals: set those with Adjust <span class="k">5</span>, as explained below.</div>
+<p><a class="go" href="#troupes">Troops and formations</a></p>
+
+<h2>Cannon and crystals: when to change them?</h2>
+<p>Keep the <b>standard setup</b> by default. The exact setup matters most when <b>you are the leader</b>, meaning you launch a camp or a rally yourself.</p>
+<ol class="steps"><li><b>Open</b>On the selection page, tap Adjust <span class="k">5</span>: the preset plan window opens.</li><li><b>Crystals</b>Crystal tab <span class="k">8</span>: pick "Combat", then tap Switch <span class="k">10</span>.</li><li><b>Cannon</b>Longhorn Cannon preset tab <span class="k">9</span>: pick the preset for the type you send, then Switch <span class="k">10</span>.</li><li><b>After</b>Go back to the standard setup.</li></ol>
+<div class="shots"><figure><img src="img/r2.webp" width="480" height="737" decoding="async" alt="" loading="lazy"></figure></div>
+<p><a class="go" href="#cristaux">Crystals page</a> <a class="go" href="#canon">Cannon page</a></p>
+
+<h2>Launch a rally (leader)</h2>
+<div class="shots"><figure><img src="img/l1.webp" width="480" height="497" decoding="async" alt="" loading="lazy"></figure></div>
+<p>On the selection page, the "Troop formation" line <span class="k">11</span> has three boxes: Ranger (horse), Shooter (rifle) and Brawler (axe).</p>
+<div class="tip"><b>Very important.</b> When you launch a rally for a map (Daly's Camp) or for the bear, <b>tick the troop type to send</b>. For a multi rally (all types), <b>tick all three boxes</b>. This choice is what other players see in "Rec.".</div>
+<div class="shots"><figure class="wide"><img src="img/l2.webp" width="480" height="70" decoding="async" alt="" loading="lazy"><figcaption>Shooters only: a single box</figcaption></figure><figure class="wide"><img src="img/l3.webp" width="480" height="70" decoding="async" alt="" loading="lazy"><figcaption>Multi rally: all three boxes</figcaption></figure></div>
+<p>For Daly's Wagons, no need to set a type: a mixed rally with no type is fine.</p>
+<p>The gear next to "No limit" <span class="k">12</span> opens the "Set troop limit" window: tick a recommended minimum tier, for example "≥ T9" <span class="k">13</span>, then Confirm. For maps, the minimum to set is given on the <b>Launch a map</b> page.</p><p><a class="go" href="#carte">Launch a map</a></p>
+<div class="shots"><figure><img src="img/l4.webp" width="480" height="617" decoding="async" alt="" loading="lazy"></figure></div>
+
+<h2>Join a rally</h2>
+<div class="shots"><figure><img src="img/r3.webp" width="480" height="953" decoding="async" alt="" loading="lazy"></figure><figure><img src="img/r4.webp" width="480" height="867" decoding="async" alt="" loading="lazy"><figcaption>Everyone sent Brawlers</figcaption></figure></div>
+<ol class="steps"><li><b>Check "Rec."</b>In the rally attack list, the icon <span class="k">14</span> shows the type the leader asks for.</li><li><b>Send that type</b>Join with your formation of that type. In the rally details, line <span class="k">15</span> shows what everyone sent: here, only Brawlers.</li><li><b>Auto-rally</b>The Auto-rally button <span class="k">16</span> joins rallies automatically, but <b>only Daly's Wagons rallies</b>. It doesn't work for Daly's Camps or the bear: join those by hand. Turn it on for the wagons.</li></ol>
+<div class="tip">Some rallies have no type set by a player: they pay less.</div>
+
+<h2>The Fiercepaw Pit (the bear)</h2>
+<ol class="steps"><li><b>Be quick</b>Spots in bear rallies fill up very fast. Don't waste time: keep the standard setup.</li><li><b>Fill to the max</b>The more soldiers you send, the more damage you deal.</li><li><b>A single troop type</b>Send a saved formation of a single type, the one shown in "Rec.". A rally with one troop type deals more damage than a rally of mixed troops.</li></ol>
+</template>
+<script>
+{
+const T={
+fr:{
+ menu:{home:"Accueil",troupes:"Troupes et formations",carte:"Lancer une carte",cristaux:"Cristaux",canon:"Canon",rallye:"Ralliements et Pit",pit:"Pit Fiercepaw",svs:"SvS",credits:"Crédits Frontière",regles:"Règles"},
+ todo:"Section à compléter.",
+ home:{t:"Le guide de l'alliance",l:"Tout ce qu'il faut savoir pour jouer en autonomie. Choisissez un sujet dans le menu.",
+  cards:{troupes:"Les 3 types, qui bat qui, améliorer, vos formations",carte:"Camps de Daly : trouver, explorer, rallier",cristaux:"Préréglages Normal et Combat",canon:"Un préréglage par type de troupe",credits:"15 crédits gratuits chaque jour",rallye:"Lancer, rejoindre, l'ours du Pit",pit:"Horaires de la fosse",svs:"Bien préparer le serveur contre serveur",regles:"Ce qu'on attend de chacun"}},
+ rallye:{t:"Ralliements",l:"Lancer et rejoindre un ralliement.",steps:["Activer le ralliement automatique","Camp de Daly : réglez le ralliement sur 30 min"]},
+ pit:{t:"Pit Fiercepaw",l:"Les horaires de la fosse de Fiercepaw.",
+  rows:[["Lundi","20:00 UTC"],["Jeudi","20:00 UTC"],["3e Pit","En réflexion"]],
+  note:"Les horaires ne vous conviennent pas ? Écrivez-moi vite avec vos horaires de jeu.",cr:"Cristaux : gardez le préréglage « Normal » pour le Pit."},
+ svs:{t:"Préparer le SvS",l:"Pour obtenir de meilleures récompenses.",
+  steps:["Économisez les accélérations, l'or, les cartes de héros et les coffres pour le SvS.","Entraînez uniquement les troupes de votre tier le plus élevé."]},
+ regles:{t:"Règles de l'alliance",l:"Ce qu'on attend de chacun."}
+},
+en:{
+ menu:{home:"Home",troupes:"Troops and formations",carte:"Launch a map",cristaux:"Crystals",canon:"Cannon",rallye:"Rallies and Pit",pit:"Fiercepaw Pit",svs:"SvS",credits:"Frontier Credits",regles:"Rules"},
+ todo:"Section coming soon.",
+ home:{t:"The alliance guide",l:"Everything you need to play on your own. Pick a topic from the menu.",
+  cards:{troupes:"The 3 types, who beats who, upgrades, your formations",carte:"Daly's Camps: find, explore, rally",cristaux:"Normal and Combat presets",canon:"One preset per troop type",credits:"15 free credits every day",rallye:"Launch, join, the Pit bear",pit:"Pit schedule",svs:"Get ready for server vs server",regles:"What we expect from everyone"}},
+ rallye:{t:"Rallies",l:"Launch and join a rally.",steps:["Enable auto-rally","Daly's Camp: set the rally to 30 min"]},
+ pit:{t:"Fiercepaw Pit",l:"The Fiercepaw pit schedule.",
+  rows:[["Monday","20:00 UTC"],["Thursday","20:00 UTC"],["3rd pit","TBD"]],
+  note:"These times don't work for you? Message me quickly with your playing hours.",cr:"Crystals: keep the \"Normal\" preset for the Pit."},
+ svs:{t:"Get ready for SvS",l:"To get better rewards.",
+  steps:["Save your speedups, gold, hero cards and chests for SvS.","Only train troops of your highest tier."]},
+ regles:{t:"Alliance rules",l:"What we expect from everyone."}
+}};
+const LANGS=[["fr","Français"],["en","English"]];
+const AUTO=[["de","Deutsch"],["es","Español"],["it","Italiano"],["pl","Polski"],["hu","Magyar"],["hr","Hrvatski"],["bs","Bosanski"],["sr","Srpski"],["sq","Shqip"],["el","Ελληνικά"],["tr","Türkçe"],["sv","Svenska"],["ar","العربية"],["ms","Bahasa Melayu"],["hi","हिन्दी"]];
+const SITE="https://udbr-fdbr-s14.github.io/guide/";
+const PROXY="https://udbr--fdbr--s14-github-io.translate.goog/guide/";
+const onProxy=location.hostname.endsWith("translate.goog");
+const onWeb=onProxy||location.hostname.endsWith("github.io");
+const qs=new URLSearchParams(location.search);
+const pages=["home","troupes","cristaux","canon","rallye","carte","credits"];
+let lang="fr";
+const okCode=c=>typeof c==="string"&&/^[a-z]{2,3}(-[A-Za-z]{2,4})?$/.test(c);
+const isNative=c=>LANGS.some(l=>l[0]===c);
+const goAuto=c=>location.replace(PROXY+"?_x_tr_sl=en&_x_tr_tl="+c+"&_x_tr_hl="+c+location.hash);
+let saved=null;try{saved=localStorage.getItem("guide-lang")}catch(e){}
+const asked=qs.get("l");
+if(okCode(asked)){saved=asked;try{localStorage.setItem("guide-lang",asked)}catch(e){}}
+let redirecting=false;
+if(onProxy){lang="en"}
+else{
+ let want=okCode(saved)?saved:null;
+ if(!want&&onWeb){const n=((navigator.languages&&navigator.languages[0])||navigator.language||"fr");const base=n.split("-")[0].toLowerCase();want=base==="zh"?(/tw|hk|hant/i.test(n)?"zh-TW":"zh-CN"):base==="nb"?"no":base}
+ if(want&&isNative(want))lang=want;
+ else if(want&&onWeb){redirecting=true;goAuto(want)}
+}
+const cur=onProxy?(qs.get("_x_tr_tl")||"en"):lang;
+if(onWeb&&okCode(cur)&&!isNative(cur)&&!AUTO.some(l=>l[0]===cur)){let nm=cur;try{nm=new Intl.DisplayNames([cur],{type:"language"}).of(cur)}catch(e){}AUTO.unshift([cur,nm])}
+const lb=document.querySelector(".lang select");
+lb.innerHTML=`<optgroup label="✓">${LANGS.map(l=>`<option value="${l[0]}">${l[1]}</option>`).join("")}</optgroup>${onWeb?`<optgroup label="Google Translate">${AUTO.map(l=>`<option value="${l[0]}">${l[1]}</option>`).join("")}</optgroup>`:""}`;
+lb.value=cur;
+lb.addEventListener("change",()=>{const l=lb.value,h=location.hash;
+ if(onProxy){location.href=SITE+"?l="+l+h;return}
+ if(isNative(l)){setLang(l);return}
+ try{localStorage.setItem("guide-lang",l)}catch(e){}goAuto(l)});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const steps=a=>`<ol class="steps">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`;
+const todo=()=>`<p class="todo">${esc(T[lang].todo)}</p>`;
+const scene=`<svg viewBox="0 0 800 320" role="img" aria-label="Desert">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1f2b"/><stop offset=".55" stop-color="#c2452a"/><stop offset="1" stop-color="#f2a54a"/></linearGradient></defs>
+<rect width="800" height="320" fill="url(#sky)"/>
+<circle cx="560" cy="200" r="70" fill="#ffd27a"/>
+<path d="M0 230 L90 230 L110 150 L300 150 L320 230 L800 230 L800 320 L0 320Z" fill="#6b2e1c"/>
+<path d="M110 150 L300 150 L305 170 L115 170Z" fill="#8a3d22"/>
+<path d="M0 260 Q200 240 400 262 T800 255 L800 320 L0 320Z" fill="#2a1a12"/>
+<g fill="#1a100b"><rect x="640" y="170" width="18" height="95" rx="9"/><rect x="618" y="195" width="12" height="40" rx="6"/><rect x="618" y="223" width="30" height="12" rx="6"/><rect x="668" y="185" width="12" height="35" rx="6"/><rect x="650" y="208" width="30" height="12" rx="6"/></g>
+</svg>`;
+const view=document.getElementById("view");
+function keep(root){const re=/\b(Pit|Daly|SvS|Longhorn|Fiercepaw)\b/;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const a=[];let n;while(n=w.nextNode())if(re.test(n.data)&&!n.parentElement.closest('[translate=no],w-k'))a.push(n);
+ for(const t of a){const f=document.createDocumentFragment();for(const part of t.data.split(/\b(Pit|Daly|SvS|Longhorn|Fiercepaw)\b/)){if(!part)continue;if(re.test(part)&&/^(Pit|Daly|SvS|Longhorn|Fiercepaw)$/.test(part)){const sp=document.createElement("w-k");sp.setAttribute("translate","no");sp.textContent=part;f.appendChild(sp)}else f.appendChild(document.createTextNode(part))}t.replaceWith(f)}}
+const SIG={
+fr:'Guide fait par <b translate="no">Dadou167</b> et <b translate="no">Dadou168</b> pour les joueurs d\'<b translate="no">UDBR</b> et <b translate="no">FDBR</b>. Une question ? Écrivez-moi directement dans le jeu ou sur Discord.<br>Vous n\'êtes pas dans ces alliances et vous lisez ce guide ? Rejoignez-nous, rejoignez <span translate="no">Top Gun</span> 😄<br>Adresse officielle : <b translate="no">udbr-fdbr-s14.github.io/guide</b>. Ce guide ne vous demandera jamais de code, de mot de passe ni de paiement.',
+en:'Guide made by <b translate="no">Dadou167</b> and <b translate="no">Dadou168</b> for <b translate="no">UDBR</b> and <b translate="no">FDBR</b> players. A question? Message me in game or on Discord.<br>Not in these alliances and reading this guide? Join us, join <span translate="no">Top Gun</span> 😄<br>Official address: <b translate="no">udbr-fdbr-s14.github.io/guide</b>. This guide will never ask you for a code, a password or a payment.'};
+function render(){
+ const L=T[lang]||T.en;let p=location.hash.slice(1);if(p==="pit")p="rallye";if(!pages.includes(p))p="home";
+ document.documentElement.lang=lang;document.getElementById("sig").innerHTML=SIG[lang]||SIG.en;
+ document.getElementById("menu").innerHTML=pages.map(k=>`<a href="#${k}"${k===p?' aria-current="page"':""}>${esc(L.menu[k])}</a>`).join("");
+ const tpl=document.querySelector(`template[data-p="${p}"][data-l="${lang}"]`)||document.querySelector(`template[data-p="${p}"][data-l="en"]`);
+ if(tpl){view.innerHTML="";view.appendChild(tpl.content.cloneNode(true));keep(document.getElementById("menu"));keep(view);return}
+ const d=L[p];let h=`<h1>${esc(d.t)}</h1><p class="lead">${esc(d.l)}</p>`;
+ if(p==="home")h=`<div class="hero">${scene}<div>${h}<div class="cards">${pages.slice(1).map(k=>`<a class="card" href="#${k}"><b>${esc(L.menu[k])}</b><span>${esc(d.cards[k])}</span></a>`).join("")}</div></div></div>`;
+ if(p==="rallye")h+=steps(d.steps)+todo();
+ if(p==="svs")h+=steps(d.steps);
+ if(p==="pit")h+=`<div class="sched">${d.rows.map(r=>`<div><strong>${esc(r[1])}</strong><span>${esc(r[0])}</span></div>`).join("")}</div><p>${esc(d.note)}</p><div class="tip">${esc(d.cr)}</div>`;
+ if(p==="regles")h+=todo();
+ view.innerHTML=h;keep(document.getElementById("menu"));keep(view);
+}
+function setLang(l){lang=l;try{localStorage.setItem("guide-lang",l)}catch(e){}render()}
+addEventListener("hashchange",()=>{render();scrollTo(0,0)});
+document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a)return;const m=(a.getAttribute("href")||"").match(/#([a-z]+)$/);if(!m||!pages.concat("pit").includes(m[1]))return;e.preventDefault();if(location.hash!=="#"+m[1])location.hash=m[1];else{render();scrollTo(0,0)}},true);
+const zoom=document.getElementById("zoom");
+view.addEventListener("click",e=>{const i=e.target.closest(".shots img");if(!i)return;zoom.querySelector("img").src=i.src;zoom.classList.add("on")});
+zoom.addEventListener("click",()=>zoom.classList.remove("on"));
+addEventListener("keydown",e=>{if(e.key==="Escape")zoom.classList.remove("on")});
+new MutationObserver(()=>{for(const c of view.querySelectorAll('.stack td:not([data-l])')){let i=0,q=c;while(q=q.previousElementSibling)i+=q.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(view,{childList:true,subtree:true});
+render();
+}
+</script>
+</body>
+</html>
